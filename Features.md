@@ -1,4 +1,3 @@
-## Features
 ### `chess.Game(raise_errors: bool = True, fen: str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")`
 The main Game class
 ```py

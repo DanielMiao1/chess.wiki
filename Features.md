@@ -1,5 +1,5 @@
 ## Features
-### `chess.Game(raise_errors: bool = True, fen: str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1") -> <Game object>`
+### `chess.Game(raise_errors: bool = True, fen: str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")`
 The main Game class
 ```py
 import chess
@@ -383,7 +383,7 @@ D31 Semi-Slav Defense: Anti-Noteboom, Stonewall Variation, Portisch Gambit
 ```
 #### `chess.Game.in_check -> False or enums.Color`
 An enums.Color representing the side in check, or False if neither side is in check
-### `chess.Piece(position: str, piece_type: enums.Piece, color: enums.Color, board: Game) -> <Piece object>`
+### `chess.Piece(position: str, piece_type: enums.Piece, color: enums.Color, board: Game)`
 Piece class
 #### `chess.Piece.moves(show_data: str = False) -> list`
 Returns the moves of the piece as a `str` if `show_data` is `False`, otherwise returns `enums.Move` objects
@@ -413,7 +413,7 @@ The type of the piece (e.g. "pawn", "knight"...)
 The color of the piece: "white" or "black"
 #### `chess.Piece.board -> <Game object>`
 The board that the piece belongs to
-### `enums -> <'enums' Module>`
+### `enums`
 Type enumerations
 #### `enums.Color.(white|black|current|any) -> str`
 Color enumeration
@@ -475,7 +475,7 @@ enums.Move.piece: the moved piece
 enums.Move.is_capture: If a piece has been captured
 enums.Move.captured_piece: None if self.is_capture is False, otherwise the piece at the new position prior to moving
 ```
-### `errors -> <'errors' Module>`
+### `errors`
 Custom errors
 #### `errors.MoveNotPossible(move: Any) extends Exception -> <MoveNotPossible object>`
 Move not possible error
@@ -489,7 +489,7 @@ Undefined color error
 Undefined piece error
 #### `errors.UndefinedGamePhase(phase: Any) extends Exception -> <UndefinedGamePhase object>`
 Undefined game phase error
-### `functions -> <'functions' Module>`
+### `functions`
 Functions
 #### `functions.combineNumbers(string: str) -> str`
 Combines consecutive numbers into a larger number within a string, used for Game.FEN
@@ -532,7 +532,7 @@ Return if the coordinate is valid
 Converts a move to short algebraic notation
 #### `functions.FENvalid(fen: str) -> bool`
 If a FEN string is valid
-### `openings -> list`
+### `openings`
 List of opening dictionaries
 ```py
 import chess

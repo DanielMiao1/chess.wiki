@@ -4,7 +4,7 @@
 ## Install and Import
 **Install the library using pip in Bash:**
 ```
-pip3 install git+https://github.com/DanielMiao1/PyChess
+pip3 install git+https://github.com/DanielMiao1/chess
 ```
 **Import the library in Python:**
 ```py

@@ -213,7 +213,13 @@ Output:
 ```
 White pawn at e2 from <chess.Game object at 0x10171c400>
 ```
-#### `chess.Game.attackers(coordinate: str, color: enums.Color.(white|black)) -> list`
+#### `chess.Game.attackers()`
+```
+chess.Game.attackers(
+  coordinate: str,
+  color: enums.Color
+) -> list
+```
 Gets the attackers (Piece() objects) of `coordinate` and of color `color`
 ```py
 import chess
@@ -510,19 +516,39 @@ Output:
 black
 ```
 #### `enums.Piece.pawn: str`
-#### `enums.Piece.pawn: str`
-#### `enums.Piece.pawn: str`
+#### `enums.Piece.knight: str`
+#### `enums.Piece.bishop: str`
+#### `enums.Piece.rook: str`
+#### `enums.Piece.queen: str`
+#### `enums.Piece.king: str`
 Piece enumerations
-#### `(static) enums.Piece.all() -> list`
+#### `(static) enums.Piece.all()`
+```
+enums.Piece.all() -> list
+```
 All pieces
-#### `(static) enums.Piece. evaluate_piece_position(piece: enums.Piece, position: str, color: enums.Color, game_phase: enums.Phase) -> float`
-#### `enums.Piece.piece_values -> dict`
+#### `(static) enums.Piece.evaluate_piece_position()`
+```
+enums.Piece.evaluate_piece_position(
+  piece: enums.Piece,
+  position: str,
+  color: enums.Color,
+  game_phase: enums.Phase
+) -> float
+```
+#### `enums.Piece.piece_values: dict`
 A dictionary mapping pieces to their values
-#### `enums.Piece.piece_square_tables -> dict`
+#### `enums.Piece.piece_square_tables: dict`
 2d Lists containing values for piece centipawn bonuses for each square, split in middlegame/opening and ending
-#### `enums.Piece.unicode_dictionary -> dict`
+#### `enums.Piece.unicode_dictionary: dict`
 A dictionary containing pieces and their unicode equivalents
-#### `(static) enums.Piece.unicode(piece: enums.Piece.(pawn|knight|bishop|rook|queen|king), color: enums.Color.(white|black) = enums.Color.white) -> str`
+#### `(static) enums.Piece.unicode()`
+```
+enums.Piece.unicode(
+  piece: enums.Piece,
+  color: enums.Color = enums.Color.white
+) -> str | False
+```
 Returns the unicode equivalent of a piece
 ```py
 from chess import enums
@@ -532,7 +558,12 @@ Output:
 ```
 ♟
 ```
-#### `(static) enums.Piece.value(piece: enums.Piece.(pawn|knight|bishop|rook|queen|king)) -> int or float`
+#### `(static) enums.Piece.value()`
+```
+enums.Piece.value(
+  piece: enums.Piece
+) -> int | float
+```
 Returns the piece value
 ```py
 from chess import enums
@@ -542,20 +573,58 @@ Output:
 ```
 3
 ```
-#### `enums.Phase.(opening|middlegame|endgame) -> str`
+#### `enums.Phase.opening: str`
+#### `enums.Phase.middlegame: str`
+#### `enums.Phase.endgame: str`
 Game phase enumerations
-#### `(static) enums.Phase.all() -> list`
+#### `(static) enums.Phase.all()`
+```
+enums.Phase.all() -> list
+```
 All game phases
-#### `enums.Move(name: str, old_position: str, new_position: str, piece: Piece, is_capture: bool = False) -> <Move object>`
+#### `enums.Move( )`
+```
+enums.Move(
+  name: str,
+  old_position: str,
+  new_position: str,
+  piece: Piece,
+  is_capture: bool = False,
+  check: False,
+  castle: None,
+  castle_rook: None,
+  double_pawn_move: False,
+  en_passant: False,
+  en_passant_position: None
+)
+```
 Move enumeration
 Variables:
 ```
-enums.Move.name: the move name
-enums.Move.old_position: the previous position of the piece
-enums.Move.new_position: the new position of the piece
-enums.Move.piece: the moved piece
-enums.Move.is_capture: If a piece has been captured
-enums.Move.captured_piece: None if self.is_capture is False, otherwise the piece at the new position prior to moving
+enums.Move.name: str
+  The move name
+enums.Move.old_position: str
+  The previous position of the piece
+enums.Move.new_position: str
+  The new position of the piece
+enums.Move.piece: Piece
+  The moved piece
+enums.Move.is_capture: bool
+  If the move is a capture
+enums.Move.captured_piece: None | Piece
+  None if self.is_capture is False, otherwise the piece at the new position prior to moving
+enums.Move.check: bool
+  If the move is a check
+enums.Move.castle: enums.Castle | None
+  The side of castling or None
+enums.Move.castle_rook: Piece | None
+  The rook of the castle
+enums.Move.double_pawn_move: bool
+  If the move was a double pawn push
+enums.Move.en_passant: bool
+  If the move was an en passant capture
+enums.Move.en_passant_position: None | str
+  The en passant position if the move was a double pawn move, otherwise None
 ```
 ### `errors`
 Custom errors

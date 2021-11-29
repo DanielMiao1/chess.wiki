@@ -648,6 +648,27 @@ errors.InvalidMove (
 ) extends Exception
 ```
 Invalid move error
+#### `errors.InvalidCoordinate( )`
+```
+errors.InvalidCoordinate (
+  coordinate: Any
+) extends Exception
+```
+Invalid coordinate error
+#### `errors.InvalidColor( )`
+```
+errors.InvalidColor (
+  color: any
+) extends Exception
+```
+Invalid color error
+#### `errors.InvalidPiece( )`
+```
+errors.InvalidPiece (
+  piece: any
+) extends Exception
+```
+Invalid piece error
 #### `errors.InvalidFEN( )`
 ```
 errors.InvalidFEN (

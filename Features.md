@@ -319,9 +319,15 @@ Returns all pieces with type `piece` and color `color`
 chess.Game.gamePhase() -> enums.Phase
 ```
 Returns the current game phase
-#### `chess.Game.evaluate() -> float`
+#### `chess.Game.evaluate()`
+```
+chess.Game.evaluate() -> float
+```
 Evaluates the current position
-#### `chess.Game.FEN() -> str`
+#### `chess.Game.FEN()`
+```
+chess.Game.FEN() -> str
+```
 The FEN of the game
 ```py
 import chess
@@ -627,18 +633,48 @@ enums.Move.en_passant_position: None | str
   The en passant position if the move was a double pawn move, otherwise None
 ```
 ### `errors`
-Custom errors
-#### `errors.MoveNotPossible(move: Any) extends Exception -> <MoveNotPossible object>`
+Exceptions
+#### `errors.MoveNotPossible( )`
+```
+errors.MoveNotPossible (
+  move: Any
+) extends Exception
+```
 Move not possible error
-#### `errors.InvalidMove(move: Any) extends Exception -> <InvalidMove object>`
+#### `errors.InvalidMove( )`
+```
+errors.InvalidMove (
+  move: Any
+) extends Exception
+```
 Invalid move error
-#### `errors.InvalidFEN(fen: str) extends Exception -> <InvalidFEN object>`
+#### `errors.InvalidFEN( )`
+```
+errors.InvalidFEN (
+  fen: str
+) extends Exception
+```
 Invalid FEN error
-#### `errors.UndefinedColor(color: Any) extends Exception -> <UndefinedColor object>`
+#### `errors.UndefinedColor( )`
+```
+errors.UndefinedColor (
+  color: Any
+) extends Exception
+```
 Undefined color error
-#### `errors.UndefinedPiece(piece: Any) extends Exception -> <UndefinedPiece object>`
+#### `errors.UndefinedPiece( )`
+```
+errors.UndefinedPiece (
+  piece: Any
+) extends Exception
+```
 Undefined piece error
-#### `errors.UndefinedGamePhase(phase: Any) extends Exception -> <UndefinedGamePhase object>`
+#### `errors.UndefinedGamePhase( )`
+```
+errors.UndefinedGamePhase (
+  phase: Any
+) extends Exception
+```
 Undefined game phase error
 ### `functions`
 Functions

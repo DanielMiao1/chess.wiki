@@ -74,6 +74,7 @@ Print the new board:
 | ♖ | ♘ | ♗ | ♕ | ♔ | ♗ | ♘ | ♖ |
 ---------------------------------
 ```
+### Takeback
 To take back a move, use the `Game.takeback()` function:
 ```py
 >>> game.takeback()

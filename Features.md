@@ -1,4 +1,11 @@
-### `chess.Game(raise_errors: bool = True, fen: str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")`
+### `chess.Game( )`
+```
+chess.Game(
+  raise_errors: bool = True,
+  fen: str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  evaluate_openings: bool = False
+)
+```
 The main Game class
 ```py
 import chess
@@ -9,7 +16,15 @@ Output:
 ```
 Chess Game with FEN rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1
 ```
-#### `chess.Game.visualized(use_unicode: bool = True, empty_squares: str = " ", separators: bool = True) -> str`
+#### `chess.Game.visualized()`
+```
+chess.Game.visualized(
+  print_result: bool = False,
+  use_unicode: bool = True,
+  empty_squares: str = " ",
+  separators: bool = True
+) -> str
+```
 Returns a string representation of the board
 ```py
 import chess
@@ -103,14 +118,22 @@ Output:
 ♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖
 ```
 
-#### `chess.Game.move(move: str) -> None`
+#### `chess.Game.move()`
+```
+chess.Game.move(
+  move: str,
+  evaluate_checks: bool = True,
+  evaluate_opening: bool = True,
+  evaluate_move_checks: bool = True
+) -> enums.Move | False
+```
 Makes a move
 ```py
 import chess
 game = chess.Game()
 game.move("e4")  # Make a move
 print(game.visualized())  # Print the board
-# Make some more moves (The Ruy Lopez)
+# Make some more moves
 game.move("e5")
 game.move("Nf3")
 game.move("Nc6")
@@ -154,7 +177,14 @@ Output:
 | ♖ | ♘ | ♗ | ♕ | ♔ |   |   | ♖ |
 ---------------------------------
 ```
-#### `chess.Game.legal_moves(show_data: bool = False, color: enums.Color = enums.Color.current) -> list`
+#### `chess.Game.legal_moves()`
+```
+chess.Game.legal_moves(
+  show_data: bool = False,
+  color: enums.Color = enums.Color.current,
+  evaluate_checks: bool = True,
+  piece_type: Iterable | enums.Piece = ["pawn", "knight", "bishop", "rook", "queen", "king"]
+) -> list`
 Returns all legal moves as a `str` if the `show_data` parameter is `False`, otherwise returns `enums.Move` objects with more details
 ```py
 import chess
@@ -167,7 +197,12 @@ Output:
 ['a3', 'a4', 'b3', 'b4', 'c3', 'c4', 'd3', 'd4', 'e3', 'e4', 'f3', 'f4', 'g3', 'g4', 'h3', 'h4', 'Na3', 'Nc3', 'Nf3', 'Nh3']
 [a3, a4, b3, b4, c3, c4, d3, d4, e3, e4, f3, f4, g3, g4, h3, h4, Na3, Nc3, Nf3, Nh3]
 ```
-#### `chess.Game.pieceAt(coordinate: str) -> <Piece object> or None`
+#### `chess.Game.pieceAt()`
+```
+chess.Game.pieceAt(
+  coordinate: str
+) -> None | Piece
+```
 Returns the piece at `coordinate` if one is found, otherwise returns None
 ```py
 import chess
@@ -177,17 +212,6 @@ print(game.pieceAt("e2"))  # Prints the piece at e2
 Output:
 ```
 White pawn at e2 from <chess.Game object at 0x10171c400>
-```
-#### `chess.Game.pieces -> list`
-Raw list of piece objects
-```py
-import chess
-game = chess.Game()
-print(game.pieces)
-```
-Output:
-```
-[<chess.Piece object at 0x1097c3f70>, <chess.Piece object at 0x1097c3fd0>, <chess.Piece object at 0x1097cc070>, <chess.Piece object at 0x1097cc0d0>, <chess.Piece object at 0x1097cc130>, <chess.Piece object at 0x1097cc190>, <chess.Piece object at 0x1097cc1f0>, <chess.Piece object at 0x1097cc250>, <chess.Piece object at 0x1097cc2b0>, <chess.Piece object at 0x1097cc310>, <chess.Piece object at 0x1097cc370>, <chess.Piece object at 0x1097cc3d0>, <chess.Piece object at 0x1097cc430>, <chess.Piece object at 0x1097cc490>, <chess.Piece object at 0x1097cc4f0>, <chess.Piece object at 0x1097cc550>, <chess.Piece object at 0x1097cc5b0>, <chess.Piece object at 0x1097cc610>, <chess.Piece object at 0x1097cc670>, <chess.Piece object at 0x1097cc6d0>, <chess.Piece object at 0x1097cc730>, <chess.Piece object at 0x1097cc790>, <chess.Piece object at 0x1097cc7f0>, <chess.Piece object at 0x1097cc850>, <chess.Piece object at 0x1097cc8b0>, <chess.Piece object at 0x1097cc910>, <chess.Piece object at 0x1097cc970>, <chess.Piece object at 0x1097cc9d0>, <chess.Piece object at 0x1097cca30>, <chess.Piece object at 0x1097cca90>, <chess.Piece object at 0x1097ccaf0>, <chess.Piece object at 0x1097ccb50>]
 ```
 #### `chess.Game.attackers(coordinate: str, color: enums.Color.(white|black)) -> list`
 Gets the attackers (Piece() objects) of `coordinate` and of color `color`
@@ -200,7 +224,10 @@ Output:
 ```
 [<chess.Piece object at 0x1097d1b80>, <chess.Piece object at 0x1097d1c40>]
 ```
-#### `chess.Game.takeback() -> None`
+#### `chess.Game.takeback()`
+```
+chess.Game.takeback() -> None
+```
 Takes back one move
 ```py
 import chess
@@ -252,7 +279,10 @@ Output:
 | ♖ | ♘ | ♗ | ♕ | ♔ | ♗ | ♘ | ♖ |
 ---------------------------------
 ```
-#### `chess.Game.materialDifference() -> int`
+#### `chess.Game.materialDifference()`
+```
+chess.Game.materialDifference() -> int
+```
 Returns the material difference. Positive values indicate white has more material, while negative values indicate black has more.
 ```py
 import chess
@@ -270,9 +300,18 @@ Output:
 0
 -1
 ```
-#### `chess.Game.pieceType(piece: enums.Piece, color: enums.Color = enums.Color.any) -> list`
+#### `chess.Game.pieceType()`
+```
+chess.Game.pieceType(
+  piece: enums.Piece,
+  color: enums.Color = enums.Color.any
+) -> list
+```
 Returns all pieces with type `piece` and color `color`
-#### `chess.Game.gamePhase() -> enums.Phase`
+#### `chess.Game.gamePhase()`
+```
+chess.Game.gamePhase() -> enums.Phase
+```
 Returns the current game phase
 #### `chess.Game.evaluate() -> float`
 Evaluates the current position
@@ -282,7 +321,7 @@ The FEN of the game
 import chess
 game = chess.Game()
 print(game.FEN())  # Print the starting FEN
-# Make some moves (The Sicilian Defense: Hyperaccelerated Pterodactyl)
+# Make some moves
 game.move("e4")
 game.move("c5")
 game.move("Nf3")
@@ -296,7 +335,13 @@ Output:
 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1
 rnbqk1nr/pp1pppbp/6p1/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R w - - 1 4
 ```
-#### `chess.Game.loadFEN(fen: str) -> None`
+#### `chess.Game.loadFEN()`
+```
+chess.Game.loadFEN(
+  fen: str,
+  evaluate_opening: bool = True
+) -> bool
+```
 Rewrites the board with the specified FEN.
 ```py
 import chess
@@ -324,9 +369,20 @@ Output:
 | ♖ | ♘ | ♗ | ♕ | ♔ | ♗ |   | ♖ |
 ---------------------------------
 ```
-#### `chess.Game.starting_fen -> str`
+#### `chess.Game.pieces: list`
+Raw list of piece objects
+```py
+import chess
+game = chess.Game()
+print(game.pieces)
+```
+Output:
+```
+[<chess.Piece object at 0x1097c3f70>, <chess.Piece object at 0x1097c3fd0>, <chess.Piece object at 0x1097cc070>, <chess.Piece object at 0x1097cc0d0>, <chess.Piece object at 0x1097cc130>, <chess.Piece object at 0x1097cc190>, <chess.Piece object at 0x1097cc1f0>, <chess.Piece object at 0x1097cc250>, <chess.Piece object at 0x1097cc2b0>, <chess.Piece object at 0x1097cc310>, <chess.Piece object at 0x1097cc370>, <chess.Piece object at 0x1097cc3d0>, <chess.Piece object at 0x1097cc430>, <chess.Piece object at 0x1097cc490>, <chess.Piece object at 0x1097cc4f0>, <chess.Piece object at 0x1097cc550>, <chess.Piece object at 0x1097cc5b0>, <chess.Piece object at 0x1097cc610>, <chess.Piece object at 0x1097cc670>, <chess.Piece object at 0x1097cc6d0>, <chess.Piece object at 0x1097cc730>, <chess.Piece object at 0x1097cc790>, <chess.Piece object at 0x1097cc7f0>, <chess.Piece object at 0x1097cc850>, <chess.Piece object at 0x1097cc8b0>, <chess.Piece object at 0x1097cc910>, <chess.Piece object at 0x1097cc970>, <chess.Piece object at 0x1097cc9d0>, <chess.Piece object at 0x1097cca30>, <chess.Piece object at 0x1097cca90>, <chess.Piece object at 0x1097ccaf0>, <chess.Piece object at 0x1097ccb50>]
+```
+#### `chess.Game.starting_fen: str`
 Value of the FEN parameter when initializing the game, does not change after using loadFEN()
-#### `chess.Game.turn -> str`
+#### `chess.Game.turn: str`
 A string representing the turn: "white" or "black"
 ```py
 import chess
@@ -337,14 +393,14 @@ Output:
 ```
 white
 ```
-#### `chess.Game.captured_piece -> bool`
+#### `chess.Game.captured_piece: bool`
 If a piece has been captured or not
-#### `chess.Game.move_list -> str`
+#### `chess.Game.move_list: str`
 A string representing the moves
 ```py
 import chess
 game = chess.Game()
-# Make some moves (The Scandinavian Defense: Main Line)
+# Make some moves
 game.move("e4")
 game.move("d5")
 game.move("exd5")
@@ -357,14 +413,14 @@ Output:
 ```
 1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5
 ```
-#### `chess.Game.raw_move_list -> str`
+#### `chess.Game.raw_move_list: str`
 A list of enums.Move objects
-#### `chess.Game.opening -> str`
+#### `chess.Game.opening: str`
 A string representing the opening and opening ECO code, updates when a move is made
 ```py
 import chess
 game = chess.Game()
-# Make some moves (The Semi-Slav Defense: Anti-Noteboom, Stonewall Variation, Portisch Gambit)
+# Make some moves
 game.move("d4")
 game.move("d5")
 game.move("c4")
@@ -380,11 +436,25 @@ Output:
 ```
 D31 Semi-Slav Defense: Anti-Noteboom, Stonewall Variation, Portisch Gambit
 ```
-#### `chess.Game.in_check -> False or enums.Color`
-An enums.Color representing the side in check, or False if neither side is in check
-### `chess.Piece(position: str, piece_type: enums.Piece, color: enums.Color, board: Game)`
+#### `chess.Game.in_check: False | enums.Color`
+An enums.Color representing the side in check, or False if neither side is in check. The value updates on every move
+### `chess.Piece( )`
+```
+chess.Piece(
+  position: str,
+  piece_type: enums.Piece, 
+  color: enums.Color,
+  board: Game
+)
+```
 Piece class
-#### `chess.Piece.moves(show_data: str = False) -> list`
+#### `chess.Piece.moves()`
+```
+chess.Piece.moves(
+  show_data: str = False,
+  evaluate_checks: bool = True
+) -> list
+```
 Returns the moves of the piece as a `str` if `show_data` is `False`, otherwise returns `enums.Move` objects
 ```py
 import chess
@@ -395,7 +465,7 @@ Output:
 ```
 ['e3', 'e4']
 ```
-#### `chess.Piece.position -> str`
+#### `chess.Piece.position: str`
 The position of the piece
 ```py
 import chess
@@ -406,20 +476,31 @@ Output:
 ```
 a2
 ```
-#### `chess.Piece.piece_type -> str`
+#### `chess.Piece.piece_type: str`
 The type of the piece (e.g. "pawn", "knight"...)
-#### `chess.Piece.color -> str`
+#### `chess.Piece.color: str`
 The color of the piece: "white" or "black"
-#### `chess.Piece.board -> <Game object>`
+#### `chess.Piece.board: Game`
 The board that the piece belongs to
 ### `enums`
 Type enumerations
-#### `enums.Color.(white|black|current|any) -> str`
+#### `enums.Color.white: str`
+#### `enums.Color.black: str`
+#### `enums.Color.current: str`
+#### `enums.Color.any: str`
 Color enumeration
-#### `(static) enums.Color.all() -> list`
+#### `(static) enums.Color.all()`
+```
+enums.Color.all() -> list
+```
 All colors not including current/any
-#### `(static) enums.Color.invert(color: enums.Color.(white|black)) -> str`
-Inverts the color
+#### `(static) enums.Color.invert()`
+```
+enums.Color.invert(
+  color: enums.Color.white | enums.Color.black
+) -> enums.Color.black | enums.Color.white
+```
+Inverts the given color
 ```py
 from chess import enums
 print(enums.Color.invert(enums.Color.white))
@@ -428,7 +509,9 @@ Output:
 ```
 black
 ```
-#### `enums.Piece.(pawn|knight|bishop|rook|queen|king) -> str`
+#### `enums.Piece.pawn: str`
+#### `enums.Piece.pawn: str`
+#### `enums.Piece.pawn: str`
 Piece enumerations
 #### `(static) enums.Piece.all() -> list`
 All pieces

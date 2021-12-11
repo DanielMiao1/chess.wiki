@@ -699,10 +699,27 @@ errors.UndefinedGamePhase (
 Undefined game phase error
 ### `functions`
 Functions
-#### `functions.combineNumbers(string: str) -> str`
+#### `functions.getMovesFromString()`
+```
+functions.getMovesFromString(
+  string: str
+) -> list
+```
+Gets the moves from a move list
+#### `functions.combineNumbers()`
+```
+functions.combineNumbers(
+  string: str
+) -> str
+```
 Combines consecutive numbers into a larger number within a string, used for Game.FEN
-#### `functions.splitNumbers(string: str) -> str`
-Splits numbers in a string into ones, used for Game.loadFEN
+#### `functions.splitNumbers()`
+```
+functions.splitNumbers(
+  string: str
+) -> str
+```
+Splits numbers in a string into 1s, used for Game.loadFEN
 ```py
 import chess
 split = chess.functions.splitNumbers("rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR")  # Split the FEN for the Vienna Game
@@ -714,7 +731,12 @@ Output:
 rnbqkbnr/pppp1ppp/11111111/1111p111/1111P111/11N11111/PPPP1PPP/R1BQKBNR
 rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR
 ```
-#### `functions.indexToCoordinate(index: list) -> str`
+#### `functions.indexToCoordinate()`
+```
+functions.indexToCoordinate(
+  index: list
+) -> str
+```
 Return a coordinate from a raw index
 ```py
 from chess import functions
@@ -724,7 +746,12 @@ Output:
 ```
 e4
 ```
-#### `functions.coordinateToIndex(coordinate: str) -> list`
+#### `functions.coordinateToIndex()`
+```
+functions.coordinateToIndex(
+  coordinate: str
+) -> list
+```
 Return a raw index from a coordinate
 ```py
 from chess import functions
@@ -734,13 +761,28 @@ Output:
 ```
 [4, 4]
 ```
-#### `functions.coordinateValid(coordinate: str) -> bool.`
+#### `functions.coordinateValid()`
+```
+functions.coordinateValid(
+  coordinate: str
+) -> bool
+```
 Return if the coordinate is valid
-#### `functions.toSAN(coordinate: str) -> str`
+#### `functions.toSAN()`
+```
+functions.toSAN(
+  move: str
+) -> str
+```
 Converts a move to short algebraic notation
-#### `functions.FENvalid(fen: str) -> bool`
+#### `functions.FENvalid()`
+```
+functions.FENvalid(
+  fen: str
+) -> bool
+```
 If a FEN string is valid
 ### `openings`
 Openings
 #### `openings.openings: list`
-List of openings with names, FENs, shortened FENs, ECO codes, and moves
+List of openings with names, FENs, position-only FENs, ECO codes, and moves

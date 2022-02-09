@@ -97,7 +97,7 @@ game = chess.Game()
 game.loadFEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1")
 game.reset()
 ```
-### `chess.Game.FEN()`
+#### `chess.Game.FEN()`
 ```
 chess.Game.FEN() -> str
 ```
@@ -112,7 +112,7 @@ Output:
 ```
 "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1"
 ```
-### `chess.Game.PGN()`
+#### `chess.Game.PGN()`
 ```
 chess.Game.PGN(
   **kwargs: Any
@@ -241,7 +241,7 @@ Output:
 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
 ```
-### `chess.Game.legal_moves()`
+#### `chess.Game.legal_moves()`
 ```
 chess.Game.legal_moves(
   show_data: bool = False,
@@ -274,7 +274,7 @@ Output:
 ['a3', 'a4', 'b3', 'b4', 'c3', 'c4', 'd3', 'd4', 'e3', 'e4', 'f3', 'f4', 'g3', 'g4', 'h3', 'h4', 'Na3', 'Nc3', 'Nf3', 'Nh3']
 ['Nc6', 'Na6', 'Nh6', 'Nf6', 'a6', 'a5', 'b6', 'b5', 'c6', 'c5', 'd6', 'd5', 'e6', 'e5', 'f6', 'f5', 'g6', 'g5', 'h6', 'h5']
 ```
-### `chess.Game.pieceType()`
+#### `chess.Game.pieceType()`
 ```
 chess.Game.pieceType(
   piece: str,
@@ -299,7 +299,7 @@ Output:
 [<chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x10dd1ef40>]
 [<chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>]
 ```
-### `chess.Game.gamePhase()`
+#### `chess.Game.gamePhase()`
 ```
 chess.Game.gamePhase() -> str
 ```
@@ -316,7 +316,7 @@ Output:
 opening
 middlegame
 ```
-### `chess.Game.totalMaterial()`
+#### `chess.Game.totalMaterial()`
 ```
 chess.Game.totalMaterial() -> int
 ```
@@ -333,7 +333,7 @@ Output:
 78
 77
 ```
-### `chess.Game.materialDifference()`
+#### `chess.Game.materialDifference()`
 ```
 chess.Game.materialDifference() -> int
 ```
@@ -353,7 +353,7 @@ Output:
 1
 -1
 ```
-### `chess.Game.evaluate()`
+#### `chess.Game.evaluate()`
 ```
 chess.Game.evaluate() -> float
 ```
@@ -372,7 +372,7 @@ Output:
 0.901
 -1.115
 ```
-### `chess.Game.pieceAt()`
+#### `chess.Game.pieceAt()`
 ```
 chess.Game.pieceAt(
   coordinate: str
@@ -392,7 +392,7 @@ Output:
 <chess.Piece object at 0x123456789>
 None
 ```
-### `chess.Game.takeback()`
+#### `chess.Game.takeback()`
 ```
 chess.Game.takeback(
   evaluate_openings: bool = True,
@@ -418,7 +418,7 @@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
 rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 ```
-### `chess.Game.updateOpening()`
+#### `chess.Game.updateOpening()`
 ```
 chess.Game.updateOpening() -> False | str
 ```
@@ -435,7 +435,7 @@ Output:
 ```
 B00 King's Pawn
 ```
-### `chess.Game.attackers()`
+#### `chess.Game.attackers()`
 ```
 chess.game.attackers(
   coordinate: str,
@@ -458,7 +458,7 @@ Output:
 ```
 [<chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>]
 ```
-### `chess.Game.protectors()`
+#### `chess.Game.protectors()`
 ```
 chess.Game.protectors(
   piece: Type
@@ -478,7 +478,7 @@ Output:
 ```
 [<chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>]
 ```
-### `chess.Game.visualized()`
+#### `chess.Game.visualized()`
 ```
 chess.Game.visualized(
   print_result: bool = False,
@@ -582,7 +582,7 @@ Output:
 | ♖ | ♘ | ♗ | ♕ | ♔ | ♗ | ♘ | ♖ |
 ---------------------------------
 ```
-### `chess.Game.generatePawnMoves()`
+#### `chess.Game.generatePawnMoves()`
 ```
 chess.Game.generatePawnMoves(
   position: str,
@@ -602,7 +602,7 @@ Parameter `return_all` (optional): If `True`, returns all possible moves regardl
 Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
 
 Returns the generated moves
-### `chess.Game.generatePawnCaptures()`
+#### `chess.Game.generatePawnCaptures()`
 ```
 chess.Game.generatePawnCaptures(
   position: str,
@@ -622,7 +622,7 @@ Parameter `return_all` (optional): If `True`, returns all possible moves regardl
 Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
 
 Returns the generated moves
-### `chess.Game.generateKnightMoves()`
+#### `chess.Game.generateKnightMoves()`
 ```
 chess.Game.generateKnightMoves(
   position: str,

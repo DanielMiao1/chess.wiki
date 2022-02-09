@@ -131,14 +131,14 @@ Output:
 ```
 1. e4 e5 2. Nf3 Nc6*
 ```
-### `chess.Game.error()`
+#### `chess.Game.error()`
 ```
 chess.Game.error(
   error: Type
 ) -> None
 ```
 Raises the given error if allowed
-### `chess.Game.placePiece()`
+#### `chess.Game.placePiece()`
 ```
 chess.Game.placePiece(
   coordinate: str,
@@ -160,7 +160,7 @@ import chess
 game = chess.Game()
 game.placePiece("e4", "white", "pawn")
 ```
-### `chess.Game.removePiece()`
+#### `chess.Game.removePiece()`
 ```
 chess.Game.removePiece(
   coordinate: str
@@ -176,7 +176,7 @@ import chess
 game = chess.Game()
 game.removePiece("a2")
 ```
-### `chess.Game.getKing()`
+#### `chess.Game.getKing()`
 ```
 chess.Game.getKing(
   color: str
@@ -192,7 +192,7 @@ import chess
 game = chess.Game()
 game.getKing("white")
 ```
-### `chess.Game.checkLine()`
+#### `chess.Game.checkLine()`
 ```
 chess.Game.checkLine() -> Optional[Line]
 ```
@@ -206,7 +206,7 @@ Output:
 ```
 None
 ```
-### `chess.Game.move()`
+#### `chess.Game.move()`
 ```
 chess.Game.move(
   move: str | Move,
@@ -642,7 +642,7 @@ Parameter `return_all` (optional): If `True`, returns all possible moves regardl
 Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
 
 Returns the generated moves
-### `chess.Game.generateBishopMoves()`
+#### `chess.Game.generateBishopMoves()`
 ```
 chess.Game.generateBishopMoves(
   position: str,

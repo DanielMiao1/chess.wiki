@@ -633,9 +633,9 @@ chess.Game.generateKnightMoves(
 ```
 Generates knight moves
 
-Parameter `position`: The position of the pawn
+Parameter `position`: The position of the knight
 
-Parameter `color`: The color of the pawn
+Parameter `color`: The color of the knight
 
 Parameter `return_all` (optional): If `True`, returns all possible moves regardless of other pieces
 
@@ -653,12 +653,446 @@ chess.Game.generateBishopMoves(
 ```
 Generates bishop moves
 
-Parameter `position`: The position of the pawn
+Parameter `position`: The position of the bishop
 
-Parameter `color`: The color of the pawn
+Parameter `color`: The color of the bishop
 
 Parameter `stop` (optional): The stopping point for the generator
 
 Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
 
 Returns the generated moves
+#### `chess.Game.generateRookMoves()`
+```
+chess.Game.generateRookMoves(
+  position: str,
+  color: str,
+  stop: str = Stop.capture_piece,
+  piece: Optional[Type] = None
+) -> List[Move]
+```
+Generates rook moves
+
+Parameter `position`: The position of the rook
+
+Parameter `color`: The color of the rook
+
+Parameter `stop` (optional): The stopping point for the generator
+
+Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
+
+Returns the generated moves
+#### `chess.Game.generateQueenMoves()`
+```
+chess.Game.generateQueenMoves(
+  position: str,
+  color: str,
+  stop: str = Stop.capture_piece,
+  piece: Optional[Type] = None
+) -> List[Move]
+```
+Generates queen moves
+
+Parameter `position`: The position of the queen
+
+Parameter `color`: The color of the queen
+
+Parameter `stop` (optional): The stopping point for the generator
+
+Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
+
+Returns the generated moves
+#### `chess.Game.generateKingMoves()`
+```
+chess.Game.generateKingMoves(
+  position: str,
+  color: str,
+  piece: Optional[Type] = None
+) -> List[Move]
+```
+Generates king moves, excluding castles
+
+Parameter `position`: The position of the king
+
+Parameter `color`: The color of the king
+
+Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
+
+Returns the generated moves
+#### `chess.Game.generateKingCastles()`
+```
+chess.Game.generateKingCastles(
+  position: str,
+  piece: Optional[Type] = None
+) -> List[Move]
+```
+Generates castle moves
+
+Parameter `position`: The position of the king
+
+Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
+
+Returns the generated moves
+#### `chess.Game.minimax_evaluation()`
+```
+chess.Game.minimax_evaluation(
+  depth: int,
+  alpha: float = float("-inf"),
+  beta: float = float("inf"),
+  maximizing: bool = True,
+  color: str = Color.current
+) -> {"move": str, "evaluation": float}
+```
+Finds the best move and the evaluation using the minimax algorithm with alpha-beta pruning
+
+Parameter `depth`: The depth to search
+
+Parameter `alpha` (optional): The alpha value
+
+Parameter `beta` (optional): The beta value
+
+Parameter `maximizing` (optional): Maximizing or minimizing
+
+Parameter `color`: The color
+```py
+import chess
+game = chess.Game()
+game.move("e4 f5")
+print(game.minimax_evaluation(1))
+```
+Output:
+```
+{'move': 'exf5', 'evaluation': 0.901}
+```
+#### `chess.Game.tags`
+```
+chess.Game.tags: dict
+```
+The tags of the game
+```py
+import chess
+game = chess.Game()
+print(game.tags)
+```
+Output:
+```
+{'Result': '*'}
+```
+#### `chess.Game.properties`
+```
+chess.Game.properties: dict
+```
+Properties of the game
+```py
+import chess
+game = chess.Game()
+print(game.properties)
+```
+Output:
+```
+{'promotions': {'N': 'knight', 'B': 'bishop', 'R': 'rook', 'Q': 'queen'}}
+```
+#### `chess.Game.pieces_class`
+```
+chess.Game.pieces_class: Type
+```
+The class used for pieces (the `pieces` parameter when initializing `chess.Game`)
+```py
+import chess
+game = chess.Game()
+print(game.pieces_class)
+```
+Output:
+```
+<class 'chess.Piece'>
+```
+#### `chess.Game.opening`
+```
+chess.Game.opening: str
+```
+The opening name for the game, updates if the `evaluate_openings` variable is `True`
+```py
+import chess
+game = chess.Game(evaluate_openings=True)
+print(game.opening)
+game.move("e4")
+print(game.opening)
+```
+Output:
+```
+
+B00 King's Pawn
+```
+#### `chess.Game.evaluate_openings`
+```
+chess.Game.evaluate_openings: bool
+```
+If `True`, evaluates the opening after a change (the `evaluate_openings` parameter when initializing `chess.Game`)
+```py
+import chess
+game = chess.Game()
+print(game.evaluate_openings)
+game.move("e4")
+print(game.opening)
+game.evaluate_openings = True
+game.move("e5")
+print(game.opening)
+```
+Output:
+```
+False
+
+C20 King's Pawn Game
+```
+#### `chess.Game.squares`
+```
+chess.Game.squares: List[List[Square]]
+```
+A 2d-list representing the 64 squares of the board
+#### `chess.Game.pieces`
+```
+chess.Game.pieces: List[Piece]
+```
+A list containing each piece of the game
+#### `chess.Game.in_check`
+```
+chess.Game.in_check: False | str
+```
+`False` if neither side is in check, `Color.white` if white is in check, or `Color.black` if black is in check
+```py
+import chess
+game = chess.Game()
+print(game.in_check)
+game.move("e4 f5 Qh5+")
+print(game.in_check)
+```
+Output:
+```
+False
+black
+```
+#### `chess.Game.game_over`
+```
+chess.Game.game_over: bool
+```
+Whether the game has ended or not
+```py
+import chess
+game = chess.Game()
+print(game.game_over)
+game.move("e4 f5 exf5 g5 Qh5+")
+print(game.game_over)
+```
+Output:
+```
+False
+True
+```
+#### `chess.Game.is_checkmate`
+```
+chess.Game.is_checkmate: bool
+```
+Whether the game ended in checkmate or not
+```py
+import chess
+game = chess.Game()
+game.move("e4 f5 exf5 g5 Qh5+")
+print(game.is_checkmate)
+```
+Output:
+```
+True
+```
+#### `chess.Game.is_stalemate`
+```
+chess.Game.is_stalemate: bool
+```
+Whether the game ended in stalemate or not
+#### `chess.Game.drawn`
+```
+chess.Game.drawn: bool
+```
+Whether the game ended in a draw or not
+#### `chess.Game.checking_piece`
+```
+chess.Game.checking_piece: Optional[Type]
+```
+`None` if neither king is in check, otherwise the piece checking the king
+```py
+import chess
+game = chess.Game()
+print(game.checking_piece)
+game.move("e4 f5 Qh5+")
+print(game.checking_piece)
+```
+Output:
+```
+None
+White queen at h5
+```
+#### `chess.Game.white_king`
+```
+chess.Game.white_king: Type
+```
+A pointer to the white king
+#### `chess.Game.black_king`
+```
+chess.Game.black_king: Type
+```
+A pointer to the black king
+#### `chess.Game.raise_errors`
+```
+chess.Game.raise_errors: bool
+```
+If `False`, silences all errors produced by the game (the `raise_errors` parameter when initializing `chess.Game`)
+#### `chess.Game.move_list`
+```
+chess.Game.move_list: str
+```
+The history of the game
+```py
+import chess
+game = chess.Game()
+game.move("e4")
+print(game.move_list)
+game.move("e5")
+print(game.move_list)
+game.takeback()
+print(game.move_list)
+```
+Output:
+```
+1. e4
+1. e4 e5
+1. e4
+```
+#### `chess.Game.raw_move_list`
+```
+chess.Game.raw_move_list: List[Move]
+```
+A list of every move made in the game as `Move` objects
+```py
+import chess
+game = chess.Game()
+game.move("e4")
+print(game.raw_move_list)
+game.move("e5")
+print(game.raw_move_list)
+game.takeback()
+print(game.raw_move_list)
+```
+Output:
+```
+[e4]
+[e4, e5]
+[e4]
+```
+#### `chess.Game.positions`
+```
+chess.Game.positions: List[str]
+```
+Each position achieved in the game in FEN format
+```py
+import chess
+game = chess.Game()
+print(game.positions)
+game.move("e4")
+print(game.positions)
+game.move("e5")
+print(game.positions)
+game.takeback()
+print(game.positions)
+```
+Output:
+```
+['rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1']
+['rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1']
+['rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1', 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2']
+['rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1']
+```
+#### `chess.Game.starting_fen`
+```
+chess.Game.starting_fen: str
+```
+The starting FEN of the game
+#### `chess.Game.captured_piece`
+```
+chess.Game.captured_piece: bool
+```
+Whether a piece has been captured in the game
+```py
+import chess
+game = chess.Game()
+game.move("e4 d5")
+print(game.captured_piece)
+game.move("exd5")
+print(game.captured_piece)
+```
+Output:
+```
+False
+True
+```
+#### `chess.Game.turn`
+```
+chess.Game.turn: str
+```
+The color to move
+```py
+import chess
+game = chess.Game()
+print(game.turn)
+game.move("e4")
+print(game.turn)
+```
+Output:
+```
+white
+black
+```
+#### `chess.Game.half_moves`
+```
+chess.Game.half_moves: int
+```
+The halfmove clock
+#### `chess.Game.full_moves`
+```
+chess.Game.full_moves: int
+```
+The number of full moves made in the game
+#### `chess.Game.castling_rights`
+```
+chess.Game.castling_rights: str
+```
+The castling rights
+#### `chess.Game.en_passant_positions`
+```
+chess.Game.en_passant_positions: Optional[str]
+```
+The possible en passant capture position, or `None` if there are no positions
+#### `chess.Game.squares_hashtable`
+```
+chess.Game.squares_hashtable: dict
+```
+A dictionary with a key-value pair for each square in the game, the value is the piece on that square, or `False` if the square is empty
+```py
+import chess
+game = chess.Game()
+print(game.squares_hashtable["a2"])
+print(game.squares_hashtable["a3"])
+```
+Output:
+```
+White pawn at a2
+False
+```
+### `chess.ThreeCheck( )`
+```
+chess.ThreeCheck extends Game(
+  fen: str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  raise_errors: bool = True,
+  evaluate_openings: bool = False,
+  pieces: Type = Piece
+)
+```
+The three-check chess variant

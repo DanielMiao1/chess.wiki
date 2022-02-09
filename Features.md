@@ -1529,7 +1529,7 @@ chess.MoveSet.visualized(
   old_position_symbol: str = "□",
   new_position_symbol: str = "■",
   capture_symbol: str = "X"
-)
+) -> Optional[str]
 ```
 Returns a string visualization of the moves
 
@@ -1559,3 +1559,51 @@ Returns a list of every new position of each move
 chess.MoveSet.moves: List[Move]
 ```
 The `moves` parameter
+### `chess.Line( )`
+```
+chess.Line(
+  start: str,
+  end: str,
+  jump: bool = False
+)
+```
+A line
+#### `chess.Line.visualized()`
+```
+chess.Line.visualized(
+  print_result: bool = False,
+  separators: bool = True,
+  empty_squares: str = " ",
+  line_symbol: str = "●",
+  start_position_symbol: str = "○",
+  end_position_symbol: str = "◎"
+) -> Optional[str]
+```
+Returns a string visualization of the line
+
+Parameter `print_result` (optional): If `True`, returns `None` and prints the result instead
+
+Parameter `emoty_squares` (optional): The character for empty squares
+
+Parameter `separators` (optional): Whether to use separators in the string or not
+
+Parameter `line_symbol` (optional): The symbol detonating positions in the line
+
+Parameter `start_position_symbol` (optional): The symbol detonating the start position
+
+Parameter `end_position_symbol` (optional): The symbol detonating the end position
+#### `chess.Line.start_position`
+```
+chess.Line.start_position: str
+```
+The start position of the line
+#### `chess.Line.end_position`
+```
+chess.Line.end_position: str
+```
+The end position of the line
+#### `chess.Line.positions`
+```
+chess.Line.positions: List[str]
+```
+A list of every position in the line

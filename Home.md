@@ -1,17 +1,11 @@
+# chess
+**A python chess library with legal move generation, custom chess variant support, move making and unmaking, PGN/FEN loading/generating, and many other features**
 ## Requirements
-**_Python_ ^2.7, ~3**
-
-## Install and Import
-**Install the library using pip in Bash:**
-```
-pip3 install git+https://github.com/DanielMiao1/chess
-```
-**Import the library in Python:**
-```py
-import chess
-```
+Python 2.7 or Python 3
+## Installation
+The library can be installed directly from github using pip: `pip install git+https://github.com/DanielMiao1/chess`.
 ## Basic Features
-**See the Features wiki section for a list of features**
+**See the features section of the wiki for a list of features**
 
 ### Creating a new game
 ```py
@@ -26,7 +20,7 @@ Or, use the `loadFEN` function to load a FEN after the game is initialized:
 >>> game.loadFEN("fen text")
 ```
 ### Printing the board
-To generate a unicode board, use the `Game.visualized()` function:
+To generate a unicode representation of the board, use the `Game.visualized()` function:
 ```py
 >>> print(game.visualized())
 ---------------------------------

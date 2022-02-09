@@ -1269,3 +1269,293 @@ The board that the square belongs to
 chess.Square.color: "white" | "black"
 ```
 The color of the square. Can be `"white"` or `"black"`
+### `enum chess.Color( )`
+Color type enumerations
+#### `chess.Color.white`
+#### `chess.Color.black`
+#### `chess.Color.current`
+Evaluates to the current turn in the game
+#### `chess.Color.any`
+Evaluates to both white and black
+#### `chess.Color.all()`
+```
+chess.Color.all() -> [Color.white, Color.black]
+```
+Returns a list of white and black
+#### `chess.Color.invert()`
+```
+chess.Color.invert(
+  color: str
+) -> Optional[str]
+```
+Returns the inverse of the given color
+#### `chess.Color.valid()`
+```
+chess.Color.valid(
+  color: Any
+) -> bool
+```
+Returns whether the given string is a valid color or not
+#### `chess.Color.isWhite()`
+```
+chess.Color.isWhite(
+  color: str
+) -> bool
+```
+Returns whether the color is white or not
+#### `chess.Color.isBlack()`
+```
+chess.Color.isBlack(
+  color: str
+) -> bool
+```
+Returns whether the color is black or not
+### `enum chess.PieceEnum( )`
+Piece type enumerations
+#### `chess.PieceEnum.pawn`
+#### `chess.PieceEnum.knight`
+#### `chess.PieceEnum.bishop`
+#### `chess.PieceEnum.rook`
+#### `chess.PieceEnum.queen`
+#### `chess.PieceEnum.king`
+#### `chess.PieceEnum.unicode_dictionary`
+```
+chess.PieceEnum.unicode_dictionary: dict
+```
+A dictionary mapping pieces to their unicode character
+#### `chess.PieceEnum.piece_values`
+```
+chess.PieceEnum.piece_values: dict
+```
+A dictionary mapping pieces to their piece values
+#### `chess.PieceEnum.piece_square_tables`
+```
+chess.PieceEnum.piece_square_tables: dict
+```
+A dictionary containing piece-square tables for the opening/middlegame and endgame
+#### `chess.PieceEnum.all()`
+```
+chess.PieceEnum.all() -> [PieceEnum.pawn, PieceEnum.knight, PieceEnum.bishop, PieceEnum.rook, PieceEnum.queen, PieceEnum.king]
+```
+Returns all the enumerated pieces
+#### `chess.PieceEnum.unicode()`
+```
+chess.PieceEnum.unicode(
+  piece: str,
+  color: str = "white"
+) -> str
+```
+Returns the unicode character for a piece with the given specifications
+#### `chess.PieceEnum.value()`
+```
+chess.PieceEnum.value(
+  piece: str
+) -> int | float
+```
+Returns the value of the given piece
+#### `chess.PieceEnum.evaluate_piece_position()`
+```
+chess.PieceEnum.evaluate_piece_position(
+  piece: str,
+  position: str,
+  color: str,
+  game_phase: str
+) -> int
+```
+Returns an evaluation of the piece's position
+#### `chess.PieceEnum.valid()`
+```
+chess.PieceEnum.valid(
+  piece: Any
+) -> bool
+```
+Returns whether the given value is a valid piece
+### `enum chess.Phase( )`
+Game phase enumerations
+#### `chess.Phase.opening`
+#### `chess.Phase.middlegame`
+#### `chess.Phase.endgame`
+#### `chess.Phase.all()`
+```
+chess.Phase.all() -> [Phase.opening, Phase.middlegame, Phase.endgame]
+```
+Returns all the enumerated game phases
+#### `chess.Phase.valid()`
+```
+chess.Phase.valid(
+  phase: Any
+) -> bool
+```
+Returns whether the given value is a valid game phase
+### `chess.Castle`
+Castling side enumerations
+#### `chess.Castle.kingside`
+#### `chess.Castle.queenside`
+#### `chess.Castle.all()`
+```
+chess.Castle.all() -> [Castle.kingside, Castle.queenside]
+```
+Returns all the enumerated castling sides
+#### `chess.Castle.valid()`
+```
+chess.Castle.valid(
+  castle: Any
+) -> bool
+```
+Returns whether the given value is a valid castling side
+### `chess.Stop`
+Move generator stopping point enumerations
+#### `chess.Stop.never`
+#### `chess.Stop.capture_piece`
+#### `chess.Stop.no_capture`
+#### `chess.Stop.piece`
+#### `chess.Stop.all()`
+```
+chess.Stop.all() -> [chess.Stop.never, chess.Stop.capture_piece, chess.Stop.no_capture, chess.Stop.piece]
+```
+Returns all the enumerated stopping points
+#### `chess.Stop.valid()`
+```
+chess.Stop.valid(
+  stop: Any
+) -> bool
+```
+Returns whether the given value is a valid stopping point
+### `chess.Move( )`
+```
+chess.Move(
+  name: str,
+  old_position: str,
+  new_position: str,
+  piece: Optional[Type],
+  is_capture: bool = False,
+  check: bool = False,
+  castle: Optional[str] = None,
+  castle_rook: Optional[Type] = None,
+  double_pawn_move: bool = False,
+  en_passant: bool = False,
+  en_passant_position: Optional[str] = None,
+  promotion: bool | str = False
+)
+```
+Represents a move
+
+Parameter `name`: The move in SAN
+
+Parameter `old_position`: The current position of the piece
+
+Parameter `new_position`: The position of the piece after moving
+
+Parameter `piece`: The piece performing the move, can also be `None`
+
+Parameter `is_capture` (optional): Whether the move is a capture
+
+Parameter `check` (optional): Whether the move is a check
+
+Parameter `castle` (optional): `None` if the move is not a castle, otherwise `kingside` or `queenside`
+
+Parameter `castle_rook` (optional): `None` if the move is not a castle, otherwise the rook moving in the castle
+
+Parameter `double_pawn_move` (optional): Whether the move is a double pawn push
+
+Parameter `en_passant` (optional): Whether the move is an en passant capture
+
+Parameter `en_passant_position`: `None` if the move is not a double pawn push, otherwise the square that the pawn skipped over
+
+Parameter `promotion`: `False` if the move is not a promotion, otherwise the uppercase first letter that the pawn promoted to
+#### `chess.Move.visualized()`
+```
+chess.Move.visualized(
+  print_result: bool = False,
+  empty_squares: str = " ",
+  separators: bool = True,
+  old_position_symbol: bool = "□",
+  new_position_symbol: bool = "■",
+  capture_symbol: bool = "X"
+) -> Optional[str]
+```
+Returns a string visualization of the move
+
+Parameter `print_result` (optional): If `True`, returns `None` and prints the result instead
+
+Parameter `emoty_squares` (optional): The character for empty squares
+
+Parameter `separators` (optional): Whether to use separators in the string or not
+
+Parameter `old_position_symbol` (optional): The symbol detonating the old position
+
+Parameter `new_position_symbol` (optional): The symbol detonating the new position
+
+Parameter `capture_symbol` (optional): Replaces the `new_position_symbol` if the move is a capture
+#### `chess.Move.piece`
+The `piece` parameter
+#### `chess.Move.name`
+The `name` parameter
+#### `chess.Move.old_position`
+The `old_position` parameter
+#### `chess.Move.new_position`
+The `new_position` parameter
+#### `chess.Move.is_capture`
+The `is_capture` parameter
+#### `chess.Move.check`
+The `check` parameter
+#### `chess.Move.castle`
+The `castle` parameter
+#### `chess.Move.castle_rook`
+The `castle_rook` parameter
+#### `chess.Move.double_pawn_move`
+The `double_pawn_move` parameter
+#### `chess.Move.en_passant`
+The `en_passant` parameter
+#### `chess.Move.en_passant_position`
+The `en_passant_position` parameter
+#### `chess.Move.promotion`
+The `promotion` parameter
+#### `chess.Move.captured_piece`
+`None` if the move is not a capture, otherwise the captured piece
+### `chess.MoveSet( )`
+```
+chess.MoveSet(
+  *moves: Iterable[Move] | *Move
+)
+```
+A set of moves
+#### `chess.MoveSet.visualized()`
+```
+chess.MoveSet.visualized(
+  print_result: bool = False,
+  empty_squares: str = " ",
+  separators: bool = True,
+  old_position_symbol: str = "□",
+  new_position_symbol: str = "■",
+  capture_symbol: str = "X"
+)
+```
+Returns a string visualization of the moves
+
+Parameter `print_result` (optional): If `True`, returns `None` and prints the result instead
+
+Parameter `emoty_squares` (optional): The character for empty squares
+
+Parameter `separators` (optional): Whether to use separators in the string or not
+
+Parameter `old_position_symbol` (optional): The symbol detonating old positions
+
+Parameter `new_position_symbol` (optional): The symbol detonating new positions
+
+Parameter `capture_symbol` (optional): Replaces the `new_position_symbol` for captures
+#### `chess.MoveSet.old_positions()`
+```
+chess.MoveSet.old_positions() -> List[str]
+```
+Returns a list of every old position of each move
+#### `chess.MoveSet.new_positions()`
+```
+chess.MoveSet.new_positions() -> List[str]
+```
+Returns a list of every new position of each move
+#### `chess.MoveSet.moves`
+```
+chess.MoveSet.moves: List[Move]
+```
+The `moves` parameter

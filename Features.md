@@ -1,12 +1,21 @@
 ### `chess.Game( )`
 ```
 chess.Game(
-  raise_errors: bool = True,
   fen: str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-  evaluate_openings: bool = False
+  raise_errors: bool = True,
+  evaluate_openings: bool = False,
+  pieces: Type = Piece
 )
 ```
-The main Game class
+The game class
+
+Parameter `fen` (optional): The FEN to load in the game
+
+Parameter `raise_errors` (optional): If `False`, silences all errors produced by the game. Can be changed later using the `raise_errors` variable
+
+Parameter `evaluate_openings` (optional): If `True`, evaluates the opening of the game after a change. Can be changed later using the `evaluate_openings` variable
+
+Parameter `pieces` (optional): The piece class to use
 ```py
 import chess
 game = chess.Game()
@@ -16,23 +25,491 @@ Output:
 ```
 Chess Game with FEN rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1
 ```
-#### `chess.Game.visualized()`
+#### `chess.Game.loadFEN()`
+```
+chess.Game.loadFEN(
+  fen: str,
+  evaluate_opening: bool = True,
+  evaluate_checks: bool = True
+) -> bool
+```
+Loads the given FEN into the game
+
+Parameter `fen`: The FEN to load
+
+
+Parameter `evaluate_opening` (optional): If `True`, evaluates the opening after loading the FEN, if allowed in the game
+
+Parameter `evaluate_checks` (optional): If `True`, updates `in_check` and `checking_piece` variables after loading the FEN
+
+Returns whether the FEN loaded successfully
+```py
+import chess
+game = chess.Game()
+game.loadFEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1")
+```
+#### `chess.Game.loadPGN()`
+```
+chess.Game.loadPGN(
+  pgn: Optional[str] = None,
+  file: Optional[str] = None,
+  quotes: str = "\""
+) -> Optional[bool]
+```
+Loads the given PGN into the game
+
+Parameter `pgn` (optional): The PGN to load
+
+Parameter `file` (optional): An alternative to the `pgn` parameter, the file containing the PGN. Either the `pgn` or `file` parameter must  be provided
+
+Parameter `quotes` (optional): The quotes used in the PGN (usually `'` or `"`)
+
+Returns whether the PGN loaded successfully, or returns None if neither the `pgn` nor the `file` parameter was provided
+```py
+import chess
+game = chess.Game()
+game.loadPGN("[Some_header_text 'value']\n\n1. e4 e5 2. Nf3 Nc6 *", quotes="'")
+```
+#### `chess.Game.loadOpening()`
+```
+chess.Game.loadOpening(
+  opening_name: str
+) -> bool
+```
+Searches in the openings list for the given opening. If found, loads the opening into the game.
+
+Parameter `opening_name`: The name of the opening to search for
+
+Returns whether the opening was found
+```py
+import chess
+game = chess.Game()
+game.loadOpening("Sicilian Defense: Grand Prix Attack")
+```
+#### `chess.Game.reset()`
+```
+chess.Game.reset() -> None
+```
+Resets the game with the default FEN
+```py
+import chess
+game = chess.Game()
+game.loadFEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1")
+game.reset()
+```
+### `chess.Game.FEN()`
+```
+chess.Game.FEN() -> str
+```
+Returns the FEN of the game
+```py
+import chess
+game = chess.Game()
+game.loadFEN("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1")
+print(game.FEN())
+```
+Output:
+```
+"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1"
+```
+### `chess.Game.PGN()`
+```
+chess.Game.PGN(
+  **kwargs: Any
+) -> str
+```
+Returns the PGN of the game
+
+Parameter `**kwargs` (optional): Key-value pairs to be inserted in the header of the PGN
+```py
+import chess
+game = chess.Game()
+game.loadPGN("[Some_header_text 'value']\n\n1. e4 e5 2. Nf3 Nc6 *", quotes="'")
+print(game.PGN())
+```
+Output:
+```
+1. e4 e5 2. Nf3 Nc6*
+```
+### `chess.Game.error()`
+```
+chess.Game.error(
+  error: Type
+) -> None
+```
+Raises the given error if allowed
+### `chess.Game.placePiece()`
+```
+chess.Game.placePiece(
+  coordinate: str,
+  color: str,
+  piece_type: str
+) -> Type
+```
+Places a piece of type `piece_type` and color `color` at the given coordinate, replacing any existing piece already on the coordinate.
+
+Parameter `coordinate`: The coordinate to place the piece at
+
+Parameter `color`: The piece color
+
+Parameter `piece_type`: The type of piece
+
+Returns the constructed piece
+```py
+import chess
+game = chess.Game()
+game.placePiece("e4", "white", "pawn")
+```
+### `chess.Game.removePiece()`
+```
+chess.Game.removePiece(
+  coordinate: str
+) -> Optional[Type]
+```
+Removes the piece at the given coordinate, if one exists
+
+Parameter `coordinate`: The coordinate to remove the piece
+
+Returns the removed piece, or `None` if there was no piece at the coordinate
+```py
+import chess
+game = chess.Game()
+game.removePiece("a2")
+```
+### `chess.Game.getKing()`
+```
+chess.Game.getKing(
+  color: str
+) -> Optional[Type]
+```
+Returns the king of the given color
+
+Parameter `color`: The color of the king to return
+
+Returns the piece if the color is valid, otherwise raises an error
+```py
+import chess
+game = chess.Game()
+game.getKing("white")
+```
+### `chess.Game.checkLine()`
+```
+chess.Game.checkLine() -> Optional[Line]
+```
+Returns the line of check if either side is in check, otherwise returns `None`
+```py
+import chess
+game = chess.Game()
+print(game.checkLine())
+```
+Output:
+```
+None
+```
+### `chess.Game.move()`
+```
+chess.Game.move(
+  move: str | Move,
+  evaluate_checks: bool = True,
+  evaluate_opening: bool = True,
+  evaluate_move_checks: bool = True,
+  evaluate_move_checkmate: bool = True
+) -> Optional[Move]
+```
+Makes the move, and returns a `Move` object
+
+Parameter `move`: A string or `Move` object representing the move. Can also be a space-separated string containing multiple moves.
+
+Parameter `evaluate_checks` (optional): If `True`, evaluates if either side is in check after making the move
+
+Parameter `evaluate_opening` (optional): If `True`, evaluates the opening after making the move
+
+Parameter `evaluate_move_checks` (optional): Passed to the `legal_moves` function as the `evaluate_checks` parameter
+
+Parameter `evaluate_move_checkmate` (optional): Passed to the `legal_moves` function as the `evaluate_checkmate` parameter
+
+If the move was made successfully, a `Move` object containing the move data is returned
+```py
+import chess
+game = chess.Game()
+print(game.FEN())
+game.move("e4")
+print(game.FEN())
+```
+Output:
+```
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+```
+### `chess.Game.legal_moves()`
+```
+chess.Game.legal_moves(
+  show_data: bool = False,
+  color: str = Color.current,
+  evaluate_checks: bool = True,
+  evaluate_checkmate: bool = True,
+  piece_type: str | Iterable[str]
+) -> List[str | Move]
+```
+Returns the legal moves of the game
+
+Parameter `show_data` (optional): If `False`, returns a list of strings representing the move in SAN. If `True`, returns a list containing `Move` objects with verbose data about each move
+
+Parameter `color` (optional): The color to find the legal moves, defaults to the current turn
+
+Parameter `evaluate_checks` (optional): If `True`, evaluates if each move is a check
+
+Parameter `piece_type` (optional): A piece type, or a list of piece types to search for legal moves
+
+Returns the found moves
+```py
+import chess
+game = chess.Game()
+print(game.legal_moves())
+game.move("e4")
+print(game.legal_moves())
+```
+Output:
+```
+['a3', 'a4', 'b3', 'b4', 'c3', 'c4', 'd3', 'd4', 'e3', 'e4', 'f3', 'f4', 'g3', 'g4', 'h3', 'h4', 'Na3', 'Nc3', 'Nf3', 'Nh3']
+['Nc6', 'Na6', 'Nh6', 'Nf6', 'a6', 'a5', 'b6', 'b5', 'c6', 'c5', 'd6', 'd5', 'e6', 'e5', 'f6', 'f5', 'g6', 'g5', 'h6', 'h5']
+```
+### `chess.Game.pieceType()`
+```
+chess.Game.pieceType(
+  piece: str,
+  color: str = Color.any
+) -> List[Type]
+```
+Returns all pieces with the given piece type, and the given color if specified
+
+Parameter `piece`: The piece type to search for
+
+Parameter `color` (optional): The color to search for
+
+Returns a list containing the pieces found with the provided specifications
+```py
+import chess
+game = chess.Game()
+print(game.pieceType("pawn"))
+print(game.pieceType("pawn", "white"))
+```
+Output:
+```
+[<chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x10dd1ef40>]
+[<chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>]
+```
+### `chess.Game.gamePhase()`
+```
+chess.Game.gamePhase() -> str
+```
+Returns the current phase of the game. Can be `"opening"`, `"middlegame"`, or `"endgame"`
+```py
+import chess
+game = chess.Game()
+print(game.gamePhase())
+game.move("e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bc5 d4 exd4 cxd4 Bb6")
+print(game.gamePhase())
+```
+Output:
+```
+opening
+middlegame
+```
+### `chess.Game.totalMaterial()`
+```
+chess.Game.totalMaterial() -> int
+```
+Returns the sum of the piece values in the game, excluding the king
+```py
+import chess
+game = chess.Game()
+print(game.totalMaterial())
+game.move("e4 d5 exd5")
+print(game.totalMaterial())
+```
+Output:
+```
+78
+77
+```
+### `chess.Game.materialDifference()`
+```
+chess.Game.materialDifference() -> int
+```
+Returns the material difference of the game. Positive values indicate white has more material, while negative values indicate black has more.
+```py
+import chess
+game = chess.Game()
+print(game.materialDifference())
+game.move("e4 d5 exd5")
+print(game.materialDifference())
+game.move("Qxd5 c4 Qxc4")
+print(game.materialDifference())
+```
+Output:
+```
+0
+1
+-1
+```
+### `chess.Game.evaluate()`
+```
+chess.Game.evaluate() -> float
+```
+Returns a float representing the estimated evaluation of the game using material difference and piece-square tables. Positive values indicate white has more material, while negative values indicate black has more.
+```py
+import chess
+game = chess.Game()
+game.move("e4 f5 exf5")
+print(game.evaluate())
+game.reset()
+game.move("e4 d6 e5 dxe5")
+print(game.evaluate())
+```
+Output:
+```
+0.901
+-1.115
+```
+### `chess.Game.pieceAt()`
+```
+chess.Game.pieceAt(
+  coordinate: str
+) -> Optional[Type]
+```
+Returns the piece at the given coordinate if one exists, otherwise returns `None`
+
+Parameter `coordinate`: The coordinate
+```py
+import chess
+game = chess.Game()
+print(repr(game.pieceAt("e2")))
+print(repr(game.pieceAt("e3")))
+```
+Output:
+```
+<chess.Piece object at 0x123456789>
+None
+```
+### `chess.Game.takeback()`
+```
+chess.Game.takeback(
+  evaluate_openings: bool = True,
+  evaluate_checks: bool = True
+) -> None
+```
+Undoes a move
+Parameter `evaluate_openings` (optional): If `True`, evaluates the opening after the undo
+
+Parameter `evaluate_checks` (optional): If `True`, evaluates checks after the undo
+```py
+import chess
+game = chess.Game()
+print(game.FEN())
+game.move("e4")
+print(game.FEN())
+game.takeback()
+print(game.FEN())
+```
+Output:
+```
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+```
+### `chess.Game.updateOpening()`
+```
+chess.Game.updateOpening() -> False | str
+```
+Updates the opening if allowed
+
+Returns the opening name if a new opening was discovered, or False otherwise.
+```py
+import chess
+game = chess.Game(evaluate_openings=True)
+game.move("e4")
+print(game.opening)
+```
+Output:
+```
+B00 King's Pawn
+```
+### `chess.Game.attackers()`
+```
+chess.game.attackers(
+  coordinate: str,
+  color: str
+) -> List[Type]
+```
+Gets the pieces of the given color that _attack_ the coordinate
+
+Parameter `coordinate`: The coordinate
+
+Parameter `color`: The color
+
+Returns a list of the attacking pieces found
+```py
+import chess
+game = chess.Game()
+print(game.attackers("e3", "white"))
+```
+Output:
+```
+[<chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>]
+```
+### `chess.Game.protectors()`
+```
+chess.Game.protectors(
+  piece: Type
+) -> List[Type]
+```
+Gets the pieces that _protect_ the given piece
+
+Parameter `piece`: The piece
+
+Returns a list of the protecting pieces found
+```py
+import chess
+game = chess.Game()
+print(game.protectors(game.pieceAt("e2")))
+```
+Output:
+```
+[<chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>, <chess.Piece object at 0x123456789>]
+```
+### `chess.Game.visualized()`
 ```
 chess.Game.visualized(
   print_result: bool = False,
   use_unicode: bool = True,
   empty_squares: str = " ",
   separators: bool = True
-) -> str
+) -> Optional[str]
 ```
-Returns a string representation of the board
+Returns/prints a string representation of the game
+
+Parameter `print_result` (optional): If `True`, prints the result rather than returning it
+
+Parameter `use_unicode` (optional): If `True`, uses unicode chess characters. Otherwise, uses uppercase latin letters (e.g. `WP`, `WR`).
+
+Parameter `empty_squares` (optional): The character to use on empty squares
+
+Parameter `separators` (optional): If `True`, inserts file and rank separators
+
+Returns the result if `print_result` is `False`
 ```py
 import chess
 game = chess.Game()
 print(game.visualized())
+game.move("e4")
+print(game.visualized())
+print(game.visualized(use_unicode=False))
+print(game.visualized(empty_squares="*"))
 ```
 Output:
 ```
+
 ---------------------------------
 | ♜ | ♞ | ♝ | ♛ | ♚ | ♝ | ♞ | ♜ |
 ---------------------------------
@@ -50,14 +527,25 @@ Output:
 ---------------------------------
 | ♖ | ♘ | ♗ | ♕ | ♔ | ♗ | ♘ | ♖ |
 ---------------------------------
-```
-```py
-import chess
-game = chess.Game()
-print(game.visualized(False))  # Return letters instead of symbols
-```
-Output:
-```
+
+---------------------------------
+| ♜ | ♞ | ♝ | ♛ | ♚ | ♝ | ♞ | ♜ |
+---------------------------------
+| ♟ | ♟ | ♟ | ♟ | ♟ | ♟ | ♟ | ♟ |
+---------------------------------
+|   |   |   |   |   |   |   |   |
+---------------------------------
+|   |   |   |   |   |   |   |   |
+---------------------------------
+|   |   |   |   | ♙ |   |   |   |
+---------------------------------
+|   |   |   |   |   |   |   |   |
+---------------------------------
+| ♙ | ♙ | ♙ | ♙ |   | ♙ | ♙ | ♙ |
+---------------------------------
+| ♖ | ♘ | ♗ | ♕ | ♔ | ♗ | ♘ | ♖ |
+---------------------------------
+
 -----------------------------------------
 | BR | BN | BB | BQ | BK | BB | BN | BR |
 -----------------------------------------
@@ -67,722 +555,110 @@ Output:
 -----------------------------------------
 |    |    |    |    |    |    |    |    |
 -----------------------------------------
-|    |    |    |    |    |    |    |    |
+|    |    |    |    | WP |    |    |    |
 -----------------------------------------
 |    |    |    |    |    |    |    |    |
 -----------------------------------------
-| WP | WP | WP | WP | WP | WP | WP | WP |
+| WP | WP | WP | WP |    | WP | WP | WP |
 -----------------------------------------
 | WR | WN | WB | WQ | WK | WB | WN | WR |
 -----------------------------------------
-```
-```py
-import chess
-game = chess.Game()
-print(game.visualized(empty_squares=":"))  # Use a ':' for empty squares
-```
-Output:
-```
----------------------------------
-| ♜ | ♞ | ♝ | ♛ | ♚ | ♝ | ♞ | ♜ |
----------------------------------
-| ♟ | ♟ | ♟ | ♟ | ♟ | ♟ | ♟ | ♟ |
----------------------------------
-| : | : | : | : | : | : | : | : |
----------------------------------
-| : | : | : | : | : | : | : | : |
----------------------------------
-| : | : | : | : | : | : | : | : |
----------------------------------
-| : | : | : | : | : | : | : | : |
----------------------------------
-| ♙ | ♙ | ♙ | ♙ | ♙ | ♙ | ♙ | ♙ |
----------------------------------
-| ♖ | ♘ | ♗ | ♕ | ♔ | ♗ | ♘ | ♖ |
----------------------------------
-```
-```py
-import chess
-game = chess.Game()
-print(game.visualized(separators=False))  # Do not print separators
-```
-Output:
-```
-♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜
-♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟
-               
-               
-               
-               
-♙ ♙ ♙ ♙ ♙ ♙ ♙ ♙
-♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖
-```
 
-#### `chess.Game.move()`
-```
-chess.Game.move(
-  move: str,
-  evaluate_checks: bool = True,
-  evaluate_opening: bool = True,
-  evaluate_move_checks: bool = True
-) -> enums.Move | False
-```
-Makes a move
-```py
-import chess
-game = chess.Game()
-game.move("e4")  # Make a move
-print(game.visualized())  # Print the board
-# Make some more moves
-game.move("e5")
-game.move("Nf3")
-game.move("Nc6")
-game.move("Bb5")
-print(game.visualized())  # Print the board
-```
-Output:
-```
 ---------------------------------
 | ♜ | ♞ | ♝ | ♛ | ♚ | ♝ | ♞ | ♜ |
 ---------------------------------
 | ♟ | ♟ | ♟ | ♟ | ♟ | ♟ | ♟ | ♟ |
 ---------------------------------
-|   |   |   |   |   |   |   |   |
+| * | * | * | * | * | * | * | * |
 ---------------------------------
-|   |   |   |   |   |   |   |   |
+| * | * | * | * | * | * | * | * |
 ---------------------------------
-|   |   |   |   | ♙ |   |   |   |
+| * | * | * | * | ♙ | * | * | * |
 ---------------------------------
-|   |   |   |   |   |   |   |   |
+| * | * | * | * | * | * | * | * |
 ---------------------------------
-| ♙ | ♙ | ♙ | ♙ |   | ♙ | ♙ | ♙ |
----------------------------------
-| ♖ | ♘ | ♗ | ♕ | ♔ | ♗ | ♘ | ♖ |
----------------------------------
----------------------------------
-| ♜ |   | ♝ | ♛ | ♚ | ♝ | ♞ | ♜ |
----------------------------------
-| ♟ | ♟ | ♟ | ♟ |   | ♟ | ♟ | ♟ |
----------------------------------
-|   |   | ♞ |   |   |   |   |   |
----------------------------------
-|   | ♗ |   |   | ♟ |   |   |   |
----------------------------------
-|   |   |   |   | ♙ |   |   |   |
----------------------------------
-|   |   |   |   |   | ♘ |   |   |
----------------------------------
-| ♙ | ♙ | ♙ | ♙ |   | ♙ | ♙ | ♙ |
----------------------------------
-| ♖ | ♘ | ♗ | ♕ | ♔ |   |   | ♖ |
----------------------------------
-```
-#### `chess.Game.legal_moves()`
-```
-chess.Game.legal_moves(
-  show_data: bool = False,
-  color: enums.Color = enums.Color.current,
-  evaluate_checks: bool = True,
-  piece_type: Iterable | enums.Piece = ["pawn", "knight", "bishop", "rook", "queen", "king"]
-) -> list`
-Returns all legal moves as a `str` if the `show_data` parameter is `False`, otherwise returns `enums.Move` objects with more details
-```py
-import chess
-game = chess.Game()
-print(game.legal_moves())  # Print the legal moves (without details)
-print(game.legal_moves(show_data=True))  # Print the enums.Move objects
-```
-Output:
-```
-['a3', 'a4', 'b3', 'b4', 'c3', 'c4', 'd3', 'd4', 'e3', 'e4', 'f3', 'f4', 'g3', 'g4', 'h3', 'h4', 'Na3', 'Nc3', 'Nf3', 'Nh3']
-[a3, a4, b3, b4, c3, c4, d3, d4, e3, e4, f3, f4, g3, g4, h3, h4, Na3, Nc3, Nf3, Nh3]
-```
-#### `chess.Game.pieceAt()`
-```
-chess.Game.pieceAt(
-  coordinate: str
-) -> None | Piece
-```
-Returns the piece at `coordinate` if one is found, otherwise returns None
-```py
-import chess
-game = chess.Game()
-print(game.pieceAt("e2"))  # Prints the piece at e2
-```
-Output:
-```
-White pawn at e2 from <chess.Game object at 0x10171c400>
-```
-#### `chess.Game.attackers()`
-```
-chess.Game.attackers(
-  coordinate: str,
-  color: enums.Color
-) -> list
-```
-Gets the attackers (Piece() objects) of `coordinate` and of color `color`
-```py
-import chess
-game = chess.Game()
-print(game.attackers("e3", "white"))
-```
-Output:
-```
-[<chess.Piece object at 0x1097d1b80>, <chess.Piece object at 0x1097d1c40>]
-```
-#### `chess.Game.takeback()`
-```
-chess.Game.takeback() -> None
-```
-Takes back one move
-```py
-import chess
-game = chess.Game()
-# Make some moves (The King's Gambit Accepted: Bishop's Gambit)
-game.move("e4")
-game.move("e5")
-game.move("f4")
-game.move("exf4")
-game.move("Bc4")
-print(game.visualized())  # Print the board
-game.takeback()  # Take back Bc4
-print(game.visualized())  # Print the new board
-```
-Output:
-```
----------------------------------
-| ♜ | ♞ | ♝ | ♛ | ♚ | ♝ | ♞ | ♜ |
----------------------------------
-| ♟ | ♟ | ♟ | ♟ |   | ♟ | ♟ | ♟ |
----------------------------------
-|   |   |   |   |   |   |   |   |
----------------------------------
-|   |   |   |   |   |   |   |   |
----------------------------------
-|   |   | ♗ |   | ♙ | ♟ |   |   |
----------------------------------
-|   |   |   |   |   |   |   |   |
----------------------------------
-| ♙ | ♙ | ♙ | ♙ |   |   | ♙ | ♙ |
----------------------------------
-| ♖ | ♘ | ♗ | ♕ | ♔ |   | ♘ | ♖ |
----------------------------------
----------------------------------
-| ♜ | ♞ | ♝ | ♛ | ♚ | ♝ | ♞ | ♜ |
----------------------------------
-| ♟ | ♟ | ♟ | ♟ |   | ♟ | ♟ | ♟ |
----------------------------------
-|   |   |   |   |   |   |   |   |
----------------------------------
-|   |   |   |   |   |   |   |   |
----------------------------------
-|   |   |   |   | ♙ | ♟ |   |   |
----------------------------------
-|   |   |   |   |   |   |   |   |
----------------------------------
-| ♙ | ♙ | ♙ | ♙ |   |   | ♙ | ♙ |
+| ♙ | ♙ | ♙ | ♙ | * | ♙ | ♙ | ♙ |
 ---------------------------------
 | ♖ | ♘ | ♗ | ♕ | ♔ | ♗ | ♘ | ♖ |
 ---------------------------------
 ```
-#### `chess.Game.materialDifference()`
+### `chess.Game.generatePawnMoves()`
 ```
-chess.Game.materialDifference() -> int
-```
-Returns the material difference. Positive values indicate white has more material, while negative values indicate black has more.
-```py
-import chess
-game = chess.Game()
-print(game.materialDifference())  # Print the initial material difference
-# Make some moves (The Queen's Gambit Accepted)
-game.move("d4")
-game.move("d5")
-game.move("c4")
-game.move("dxc4")  # Capture the white pawn
-print(game.materialDifference())  # Print the new material difference
-```
-Output:
-```
-0
--1
-```
-#### `chess.Game.pieceType()`
-```
-chess.Game.pieceType(
-  piece: enums.Piece,
-  color: enums.Color = enums.Color.any
-) -> list
-```
-Returns all pieces with type `piece` and color `color`
-#### `chess.Game.gamePhase()`
-```
-chess.Game.gamePhase() -> enums.Phase
-```
-Returns the current game phase
-#### `chess.Game.evaluate()`
-```
-chess.Game.evaluate() -> float
-```
-Evaluates the current position
-#### `chess.Game.FEN()`
-```
-chess.Game.FEN() -> str
-```
-The FEN of the game
-```py
-import chess
-game = chess.Game()
-print(game.FEN())  # Print the starting FEN
-# Make some moves
-game.move("e4")
-game.move("c5")
-game.move("Nf3")
-game.move("g6")
-game.move("d4")
-game.move("Bg7")
-print(game.FEN())  # Print the new FEN
-```
-Output:
-```
-rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1
-rnbqk1nr/pp1pppbp/6p1/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R w - - 1 4
-```
-#### `chess.Game.loadFEN()`
-```
-chess.Game.loadFEN(
-  fen: str,
-  evaluate_opening: bool = True
-) -> bool
-```
-Rewrites the board with the specified FEN.
-```py
-import chess
-game = chess.Game()
-game.loadFEN("r1bqkbnr/ppp2ppp/2n5/4P3/2Pp4/5NP1/PP2PP1P/RNBQKB1R b - - 0 5")  # Load a FEN (The Queen's Gambit Declined: Albin Countergambit, Fianchetto Variation)
-print(game.visualized())  # Print the board
-```
-Output:
-```
----------------------------------
-| ♜ |   | ♝ | ♛ | ♚ | ♝ | ♞ | ♜ |
----------------------------------
-| ♟ | ♟ | ♟ |   |   | ♟ | ♟ | ♟ |
----------------------------------
-|   |   | ♞ |   |   |   |   |   |
----------------------------------
-|   |   |   |   | ♙ |   |   |   |
----------------------------------
-|   |   | ♙ | ♟ |   |   |   |   |
----------------------------------
-|   |   |   |   |   | ♘ | ♙ |   |
----------------------------------
-| ♙ | ♙ |   |   | ♙ | ♙ |   | ♙ |
----------------------------------
-| ♖ | ♘ | ♗ | ♕ | ♔ | ♗ |   | ♖ |
----------------------------------
-```
-#### `chess.Game.pieces: list`
-Raw list of piece objects
-```py
-import chess
-game = chess.Game()
-print(game.pieces)
-```
-Output:
-```
-[<chess.Piece object at 0x1097c3f70>, <chess.Piece object at 0x1097c3fd0>, <chess.Piece object at 0x1097cc070>, <chess.Piece object at 0x1097cc0d0>, <chess.Piece object at 0x1097cc130>, <chess.Piece object at 0x1097cc190>, <chess.Piece object at 0x1097cc1f0>, <chess.Piece object at 0x1097cc250>, <chess.Piece object at 0x1097cc2b0>, <chess.Piece object at 0x1097cc310>, <chess.Piece object at 0x1097cc370>, <chess.Piece object at 0x1097cc3d0>, <chess.Piece object at 0x1097cc430>, <chess.Piece object at 0x1097cc490>, <chess.Piece object at 0x1097cc4f0>, <chess.Piece object at 0x1097cc550>, <chess.Piece object at 0x1097cc5b0>, <chess.Piece object at 0x1097cc610>, <chess.Piece object at 0x1097cc670>, <chess.Piece object at 0x1097cc6d0>, <chess.Piece object at 0x1097cc730>, <chess.Piece object at 0x1097cc790>, <chess.Piece object at 0x1097cc7f0>, <chess.Piece object at 0x1097cc850>, <chess.Piece object at 0x1097cc8b0>, <chess.Piece object at 0x1097cc910>, <chess.Piece object at 0x1097cc970>, <chess.Piece object at 0x1097cc9d0>, <chess.Piece object at 0x1097cca30>, <chess.Piece object at 0x1097cca90>, <chess.Piece object at 0x1097ccaf0>, <chess.Piece object at 0x1097ccb50>]
-```
-#### `chess.Game.starting_fen: str`
-Value of the FEN parameter when initializing the game, does not change after using loadFEN()
-#### `chess.Game.turn: str`
-A string representing the turn: "white" or "black"
-```py
-import chess
-game = chess.Game()
-print(game.turn)
-```
-Output:
-```
-white
-```
-#### `chess.Game.captured_piece: bool`
-If a piece has been captured or not
-#### `chess.Game.move_list: str`
-A string representing the moves
-```py
-import chess
-game = chess.Game()
-# Make some moves
-game.move("e4")
-game.move("d5")
-game.move("exd5")
-game.move("Qxd5")
-game.move("Nc3")
-game.move("Qa5")
-print(game.move_list) # Print the move list
-```
-Output:
-```
-1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5
-```
-#### `chess.Game.raw_move_list: str`
-A list of enums.Move objects
-#### `chess.Game.opening: str`
-A string representing the opening and opening ECO code, updates when a move is made
-```py
-import chess
-game = chess.Game()
-# Make some moves
-game.move("d4")
-game.move("d5")
-game.move("c4")
-game.move("e6")
-game.move("Nc3")
-game.move("c6")
-game.move("e3")
-game.move("f5")
-game.move("g4")
-print(game.opening)
-```
-Output:
-```
-D31 Semi-Slav Defense: Anti-Noteboom, Stonewall Variation, Portisch Gambit
-```
-#### `chess.Game.in_check: False | enums.Color`
-An enums.Color representing the side in check, or False if neither side is in check. The value updates on every move
-### `chess.Piece( )`
-```
-chess.Piece(
+chess.Game.generatePawnMoves(
   position: str,
-  piece_type: enums.Piece, 
-  color: enums.Color,
-  board: Game
-)
+  color: str,
+  return_all: bool = False,
+  piece: Optional[Type] = None
+) -> List[Move]
 ```
-Piece class
-#### `chess.Piece.moves()`
+Generates pawn moves
+
+Parameter `position`: The position of the pawn
+
+Parameter `color`: The color of the pawn
+
+Parameter `return_all` (optional): If `True`, returns all possible moves regardless of other pieces
+
+Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
+
+Returns the generated moves
+### `chess.Game.generatePawnCaptures()`
 ```
-chess.Piece.moves(
-  show_data: str = False,
-  evaluate_checks: bool = True
-) -> list
-```
-Returns the moves of the piece as a `str` if `show_data` is `False`, otherwise returns `enums.Move` objects
-```py
-import chess
-game = chess.Game()
-print(game.pieceAt("e2").moves())  # Print the moves of the e2 pawn
-```
-Output:
-```
-['e3', 'e4']
-```
-#### `chess.Piece.position: str`
-The position of the piece
-```py
-import chess
-game = chess.Game()
-print(game.pieceAt("a2").position)  # Print the position of the a2 pawn
-```
-Output:
-```
-a2
-```
-#### `chess.Piece.piece_type: str`
-The type of the piece (e.g. "pawn", "knight"...)
-#### `chess.Piece.color: str`
-The color of the piece: "white" or "black"
-#### `chess.Piece.board: Game`
-The board that the piece belongs to
-### `enums`
-Type enumerations
-#### `enums.Color.white: str`
-#### `enums.Color.black: str`
-#### `enums.Color.current: str`
-#### `enums.Color.any: str`
-Color enumeration
-#### `(static) enums.Color.all()`
-```
-enums.Color.all() -> list
-```
-All colors not including current/any
-#### `(static) enums.Color.invert()`
-```
-enums.Color.invert(
-  color: enums.Color.white | enums.Color.black
-) -> enums.Color.black | enums.Color.white
-```
-Inverts the given color
-```py
-from chess import enums
-print(enums.Color.invert(enums.Color.white))
-```
-Output:
-```
-black
-```
-#### `enums.Piece.pawn: str`
-#### `enums.Piece.knight: str`
-#### `enums.Piece.bishop: str`
-#### `enums.Piece.rook: str`
-#### `enums.Piece.queen: str`
-#### `enums.Piece.king: str`
-Piece enumerations
-#### `(static) enums.Piece.all()`
-```
-enums.Piece.all() -> list
-```
-All pieces
-#### `(static) enums.Piece.evaluate_piece_position()`
-```
-enums.Piece.evaluate_piece_position(
-  piece: enums.Piece,
+chess.Game.generatePawnCaptures(
   position: str,
-  color: enums.Color,
-  game_phase: enums.Phase
-) -> float
+  color: str,
+  return_all: bool = False,
+  piece: Optional[Type] = None
+) -> List[Move]
 ```
-#### `enums.Piece.piece_values: dict`
-A dictionary mapping pieces to their values
-#### `enums.Piece.piece_square_tables: dict`
-2d Lists containing values for piece centipawn bonuses for each square, split in middlegame/opening and ending
-#### `enums.Piece.unicode_dictionary: dict`
-A dictionary containing pieces and their unicode equivalents
-#### `(static) enums.Piece.unicode()`
+Generates pawn captures
+
+Parameter `position`: The position of the pawn
+
+Parameter `color`: The color of the pawn
+
+Parameter `return_all` (optional): If `True`, returns all possible moves regardless of other pieces
+
+Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
+
+Returns the generated moves
+### `chess.Game.generateKnightMoves()`
 ```
-enums.Piece.unicode(
-  piece: enums.Piece,
-  color: enums.Color = enums.Color.white
-) -> str | False
+chess.Game.generateKnightMoves(
+  position: str,
+  color: str,
+  return_all: bool = False,
+  piece: Optional[Type] = None
+) -> List[Move]
 ```
-Returns the unicode equivalent of a piece
-```py
-from chess import enums
-print(enums.Piece.unicode(enums.Piece.pawn, enums.Color.black))  # Print a unicode black pawn
+Generates knight moves
+
+Parameter `position`: The position of the pawn
+
+Parameter `color`: The color of the pawn
+
+Parameter `return_all` (optional): If `True`, returns all possible moves regardless of other pieces
+
+Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
+
+Returns the generated moves
+### `chess.Game.generateBishopMoves()`
 ```
-Output:
+chess.Game.generateBishopMoves(
+  position: str,
+  color: str,
+  stop: str = Stop.capture_piece,
+  piece: Optional[Type] = None
+) -> List[Move]
 ```
-♟
-```
-#### `(static) enums.Piece.value()`
-```
-enums.Piece.value(
-  piece: enums.Piece
-) -> int | float
-```
-Returns the piece value
-```py
-from chess import enums
-print(enums.Piece.value(enums.Piece.knight))  # Return the value of a knight
-```
-Output:
-```
-3
-```
-#### `enums.Phase.opening: str`
-#### `enums.Phase.middlegame: str`
-#### `enums.Phase.endgame: str`
-Game phase enumerations
-#### `(static) enums.Phase.all()`
-```
-enums.Phase.all() -> list
-```
-All game phases
-#### `enums.Move( )`
-```
-enums.Move(
-  name: str,
-  old_position: str,
-  new_position: str,
-  piece: Piece,
-  is_capture: bool = False,
-  check: False,
-  castle: None,
-  castle_rook: None,
-  double_pawn_move: False,
-  en_passant: False,
-  en_passant_position: None
-)
-```
-Move enumeration
-Variables:
-```
-enums.Move.name: str
-  The move name
-enums.Move.old_position: str
-  The previous position of the piece
-enums.Move.new_position: str
-  The new position of the piece
-enums.Move.piece: Piece
-  The moved piece
-enums.Move.is_capture: bool
-  If the move is a capture
-enums.Move.captured_piece: None | Piece
-  None if self.is_capture is False, otherwise the piece at the new position prior to moving
-enums.Move.check: bool
-  If the move is a check
-enums.Move.castle: enums.Castle | None
-  The side of castling or None
-enums.Move.castle_rook: Piece | None
-  The rook of the castle
-enums.Move.double_pawn_move: bool
-  If the move was a double pawn push
-enums.Move.en_passant: bool
-  If the move was an en passant capture
-enums.Move.en_passant_position: None | str
-  The en passant position if the move was a double pawn move, otherwise None
-```
-### `errors`
-Exceptions
-#### `errors.MoveNotPossible( )`
-```
-errors.MoveNotPossible (
-  move: Any
-) extends Exception
-```
-Move not possible error
-#### `errors.InvalidMove( )`
-```
-errors.InvalidMove (
-  move: Any
-) extends Exception
-```
-Invalid move error
-#### `errors.InvalidCoordinate( )`
-```
-errors.InvalidCoordinate (
-  coordinate: Any
-) extends Exception
-```
-Invalid coordinate error
-#### `errors.InvalidColor( )`
-```
-errors.InvalidColor (
-  color: any
-) extends Exception
-```
-Invalid color error
-#### `errors.InvalidPiece( )`
-```
-errors.InvalidPiece (
-  piece: any
-) extends Exception
-```
-Invalid piece error
-#### `errors.InvalidFEN( )`
-```
-errors.InvalidFEN (
-  fen: str
-) extends Exception
-```
-Invalid FEN error
-#### `errors.UndefinedColor( )`
-```
-errors.UndefinedColor (
-  color: Any
-) extends Exception
-```
-Undefined color error
-#### `errors.UndefinedPiece( )`
-```
-errors.UndefinedPiece (
-  piece: Any
-) extends Exception
-```
-Undefined piece error
-#### `errors.UndefinedGamePhase( )`
-```
-errors.UndefinedGamePhase (
-  phase: Any
-) extends Exception
-```
-Undefined game phase error
-### `functions`
-Functions
-#### `functions.getMovesFromString()`
-```
-functions.getMovesFromString(
-  string: str
-) -> list
-```
-Gets the moves from a move list
-#### `functions.combineNumbers()`
-```
-functions.combineNumbers(
-  string: str
-) -> str
-```
-Combines consecutive numbers into a larger number within a string, used for Game.FEN
-#### `functions.splitNumbers()`
-```
-functions.splitNumbers(
-  string: str
-) -> str
-```
-Splits numbers in a string into 1s, used for Game.loadFEN
-```py
-import chess
-split = chess.functions.splitNumbers("rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR")  # Split the FEN for the Vienna Game
-print(split) # Print the split FEN
-print(chess.functions.combineNumbers(split))  # Re-combine the FEN
-```
-Output:
-```
-rnbqkbnr/pppp1ppp/11111111/1111p111/1111P111/11N11111/PPPP1PPP/R1BQKBNR
-rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR
-```
-#### `functions.indexToCoordinate()`
-```
-functions.indexToCoordinate(
-  index: list
-) -> str
-```
-Return a coordinate from a raw index
-```py
-from chess import functions
-print(functions.indexToCoordinate([4, 4]))  # Return the coordinate for [4, 4]
-```
-Output:
-```
-e4
-```
-#### `functions.coordinateToIndex()`
-```
-functions.coordinateToIndex(
-  coordinate: str
-) -> list
-```
-Return a raw index from a coordinate
-```py
-from chess import functions
-print(functions.coordinateToIndex("e4"))  # Return the index for e4
-```
-Output:
-```
-[4, 4]
-```
-#### `functions.coordinateValid()`
-```
-functions.coordinateValid(
-  coordinate: str
-) -> bool
-```
-Return if the coordinate is valid
-#### `functions.toSAN()`
-```
-functions.toSAN(
-  move: str
-) -> str
-```
-Converts a move to short algebraic notation
-#### `functions.FENvalid()`
-```
-functions.FENvalid(
-  fen: str
-) -> bool
-```
-If a FEN string is valid
-### `openings`
-Openings
-#### `openings.openings: list`
-List of openings with names, FENs, position-only FENs, ECO codes, and moves
+Generates bishop moves
+
+Parameter `position`: The position of the pawn
+
+Parameter `color`: The color of the pawn
+
+Parameter `stop` (optional): The stopping point for the generator
+
+Parameter `piece` (optional): Passed as the `piece` parameter in `Move` objects
+
+Returns the generated moves

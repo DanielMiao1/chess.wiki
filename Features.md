@@ -1174,3 +1174,98 @@ The pocket for white
 chess.Crazyhouse.black_pocket: List[Type]
 ```
 The pocket for black
+### `chess.Piece( )`
+```
+chess.Piece(
+  position: str,
+  piece_type: str,
+  color: str,
+  board: Type
+)
+```
+The piece class
+#### `chess.Piece.moveTo()`
+```
+chess.Piece.moveTo(
+  position: str,
+  override_pieces: bool = True,
+  evaluate_opening: bool = True,
+  evaluate_checks: bool = True
+) -> None
+```
+Moves the piece to the given position
+
+Parameter `position`: The position to move to
+
+Parameter `override_pieces` (optional): If `True`, removes any piece already on the target position. Otherwise, moves any piece on the target position to the current position.
+
+Parameter `evaluate_opening` (optional): If `True`, evaluates the opening after moving if the game allows
+
+Parameter `evaluate_checks` (optional): If `True`, evaluates checks after moving
+#### `chess.Piece.moves()`
+```
+chess.Piece.moves(
+  show_data: bool = False,
+  evaluate_checks: bool = True
+) -> list[Move | str]
+```
+Gets the legal moves of the piece
+
+Parameter `show_data`: If `True`, returns `Move` objects. Otherwise, returns the move names as a string.
+
+Parameter `evaluate_checks`: If `True`, appends `+` symbols to all moves that are checks
+
+Returns a list of the found moves
+#### `chess.Piece.position`
+```
+chess.Piece.position: str
+```
+The position of the piece
+#### `chess.Piece.piece_type`
+```
+chess.Piece.piece_type: str
+```
+The type of the piece
+#### `chess.Piece.color`
+```
+chess.Piece.color: str
+```
+The color of the piece
+#### `chess.Piece.board`
+```
+chess.Piece.board: Type
+```
+The game that the piece belongs to
+#### `chess.Piece.moved`
+```
+chess.Piece.moved: bool
+```
+Whether the piece has moved
+#### `chess.Piece.promoted`
+```
+chess.Piece.promoted: bool
+```
+Whether the piece is a promoted pawn
+### `chess.Square( )`
+```
+chess.Square(
+  position: str,
+  board: Type
+)
+```
+The square class
+#### `chess.Square.position`
+```
+chess.Square.position: str
+```
+The position of the square
+#### `chess.Square.board`
+```
+chess.Square.board: Type
+```
+The board that the square belongs to
+#### `chess.Square.color`
+```
+chess.Square.color: "white" | "black"
+```
+The color of the square. Can be `"white"` or `"black"`

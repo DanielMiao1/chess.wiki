@@ -1088,11 +1088,89 @@ False
 ```
 ### `chess.ThreeCheck( )`
 ```
-chess.ThreeCheck extends Game(
-  fen: str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-  raise_errors: bool = True,
-  evaluate_openings: bool = False,
-  pieces: Type = Piece
-)
+chess.ThreeCheck extends Game( ... )
 ```
 The three-check chess variant
+#### `chess.ThreeCheck.white_checks`
+```
+chess.ThreeCheck.white_checks: int
+```
+The amount of times white has checked black
+#### `chess.ThreeCheck.black_checks`
+```
+chess.ThreeCheck.black_checks: int
+```
+The amount of times black has checked white
+### `chess.KingOfTheHill( )`
+```
+chess.KingOfTheHill extends Game( ... )
+```
+King of the hill chess variant
+### `chess.RacingKings( )`
+```
+chess.RacingKings extends Game(
+  ...,
+  pieces: Type = RacingKingsPiece
+)
+```
+The racing kings chess variant
+#### `chess.RacingKings.RacingKingsPiece( )`
+```
+chess.RacingKings.RacingKingsPiece extends Piece( ... )
+```
+The piece class for `RacingKings`
+### `chess.Atomic( )`
+```
+chess.KingOfTheHill extends Game(
+  ...,
+  pieces: Type = AtomicPiece
+)
+```
+The atomic chess variant
+#### `chess.Atomic.AtomicPiece( )`
+```
+chess.Atomic.AtomicPiece extends Piece( ... )
+```
+The piece class for `Atomic`
+#### `chess.Atomic.generateExplosionRadius()`
+```
+static Atomic.generateExplosionRadius(
+  coordinate: str
+) -> List[str]
+```
+Generates the affected squares if a capture occurred at the given coordinate
+
+Parameter `coordinate`: The coordinate
+
+Returns a list of the affected squares
+### `chess.Crazyhouse( )`
+```
+chess.Crazyhosue extends Game(
+  ...,
+  pieces: Type = CrazyhousePiece
+)
+```
+The crazyhouse chess variant
+#### `chess.Crazyhouse.CrazyhousePiece( )`
+```
+chess.Crazyhouse.CrazyhousePiece extends Piece( ... )
+```
+The piece class for crazyhouse
+#### `chess.Crazyhouse.dropPiece()`
+```
+chess.Crazyhouse.dropPiece(
+  piece_type: str,
+  position: str
+) -> Type | False
+```
+Drops a piece onto the board at the given position of the given piece type from the current player's pocket
+#### `chess.Crazyhouse.white_pocket`
+```
+chess.Crazyhouse.white_pocket: List[Type]
+```
+The pocket for white
+#### `chess.Crazyhouse.black_pocket`
+```
+chess.Crazyhouse.black_pocket: List[Type]
+```
+The pocket for black

@@ -1202,6 +1202,11 @@ Parameter `override_pieces` (optional): If `True`, removes any piece already on 
 Parameter `evaluate_opening` (optional): If `True`, evaluates the opening after moving if the game allows
 
 Parameter `evaluate_checks` (optional): If `True`, evaluates checks after moving
+#### `chess.Piece.pinLine()`
+```
+chess.Piece.pinLine() -> False | Line
+```
+Returns the line in which the piece is pinned. If the piece is not pinned, returns `False`
 #### `chess.Piece.moves()`
 ```
 chess.Piece.moves(
@@ -1246,6 +1251,16 @@ Whether the piece has moved
 chess.Piece.promoted: bool
 ```
 Whether the piece is a promoted pawn
+#### `chess.Piece.pinned`
+```
+chess.Piece.pinned: bool
+```
+Whether the piece is pinned
+#### `chess.Piece.pinning`
+```
+chess.Piece.pinning: Optional[Type]
+```
+`None` if the piece is not pinning another piece, otherwise the pinned piece
 ### `chess.Square( )`
 ```
 chess.Square(
@@ -1435,7 +1450,8 @@ chess.Move(
   double_pawn_move: bool = False,
   en_passant: bool = False,
   en_passant_position: Optional[str] = None,
-  promotion: bool | str = False
+  promotion: bool | str = False,
+  blocks: bool = False
 )
 ```
 Represents a move
@@ -1463,6 +1479,8 @@ Parameter `en_passant` (optional): Whether the move is an en passant capture
 Parameter `en_passant_position`: `None` if the move is not a double pawn push, otherwise the square that the pawn skipped over
 
 Parameter `promotion`: `False` if the move is not a promotion, otherwise the uppercase first letter that the pawn promoted to
+
+Parameter `blocks`: Whether the move is blocking a check
 #### `chess.Move.visualized()`
 ```
 chess.Move.visualized(
@@ -1511,6 +1529,8 @@ The `en_passant` parameter
 The `en_passant_position` parameter
 #### `chess.Move.promotion`
 The `promotion` parameter
+#### `chess.Move.blocks`
+The `blocks` parameter
 #### `chess.Move.captured_piece`
 `None` if the move is not a capture, otherwise the captured piece
 ### `chess.MoveSet( )`

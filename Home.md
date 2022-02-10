@@ -4,6 +4,8 @@
 Python 2.7 or Python 3
 ## Installation
 The library can be installed directly from github using pip: `pip install git+https://github.com/DanielMiao1/chess`.
+
+For Python versions 2.5 and 2.6, the package cannot be installed using pip, so the source must be downloaded and placed within any project using it.
 ## Basic Features
 **See the features section of the wiki for a list of features**
 

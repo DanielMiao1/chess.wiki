@@ -1607,3 +1607,294 @@ The end position of the line
 chess.Line.positions: List[str]
 ```
 A list of every position in the line
+### `chess.functions`
+Functions
+#### `chess.functions.getMovesFromString()`
+```
+chess.functions.getMovesFromString(
+  string: str
+) -> List[str]
+```
+Parses a string containing moves
+
+Parameter `string`: The string containing the moves
+
+Returns a list of each move found in the string
+```py
+import chess
+print(chess.functions.getMovesFromString("1. e4 e5 2. Nf3 Nc6"))
+```
+Output:
+```
+['e4', 'e5', 'Nf3', 'Nc6']
+```
+#### `chess.functions.splitNumbers()`
+```
+chess.functions.splitNumbers(
+  string: str
+) -> str
+```
+Splits numbers in a string
+
+Parameter `string`: The string
+
+Returns the new string with numbers split
+```py
+import chess
+print(chess.functions.splitNumbers("5"))
+print(chess.functions.splitNumbers("aaaaa8aa2"))
+```
+Output:
+```
+11111
+aaaaa11111111aa11
+```
+#### `chess.functions.combineNumbers()`
+```
+chess.functions.combineNumbers(
+  string: str
+) -> str
+```
+Combines numbers in a string
+
+Parameter `string`: The string
+
+Returns the new string with numbers joined
+```py
+import chess
+print(chess.functions.splitNumbers("11111"))
+print(chess.functions.splitNumbers("aaaaa11111111aa11"))
+```
+Output:
+```
+5
+aaaaa8aa2
+```
+#### `chess.functions.indexToCoordinate()`
+```
+chess.functions.indexToCoordinate(
+  index: [int, int]
+) -> str
+```
+Converts a raw index to a coordinate
+
+Parameter `index`: A list of length 2 with integer values within the inclusive range of 0...7
+
+Returns the coordinate
+```py
+import chess
+print(chess.functions.indexToCoordinate([0, 0]))
+print(chess.functions.indexToCoordinate([7, 7]))
+print(chess.functions.indexToCoordinate([0, 7]))
+```
+Output:
+```
+a8
+h1
+h8
+```
+#### `chess.functions.coordinateToIndex()`
+```
+chess.functions.coordinateToIndex(
+  coordinate: str
+) -> [int, int]
+```
+Converts a coordinate to a raw index
+
+Parameter `coordinate`: A coordinate
+
+Returns the raw index
+```py
+import chess
+print(chess.functions.coordinateToIndex("a8"))
+print(chess.functions.coordinateToIndex("h1"))
+print(chess.functions.coordinateToIndex("h8"))
+```
+Output:
+```
+[0, 0]
+[7, 7]
+[0, 7]
+```
+#### `chess.functions.coordinateValid()`
+```
+chess.functions.coordinateValid(
+  coordinate: str
+) -> bool
+```
+Checks if the given string is a valid coordinate
+
+Parameter `coordinate`: The string to check
+
+Returns whether the string is a valid coordinate
+```py
+import chess
+print(chess.functions.coordinateValid("a1"))
+print(chess.functions.coordinateValid("a9"))
+```
+Output:
+```
+True
+False
+```
+#### `chess.functions.toLAN()`
+```
+chess.functions.toLAN(
+  move: str,
+  game: Type
+) -> str
+```
+Rewrites the move in long algebraic notation
+
+Parameter `move`: The move to rewrite in LAN
+
+Parameter `game`: The game
+
+Returns the move in LAN
+```py
+import chess
+game = chess.Game()
+print(chess.functions.toLAN("e4", game))
+print(chess.functions.toLAN("Nf3", game))
+```
+Output:
+```
+e2e4
+g1f3
+```
+#### `chess.functions.toSAN()`
+```
+chess.functions.toSAN(
+  move: str,
+  game: Type
+) -> str
+```
+Rewrites the move in standard algebraic notation
+
+Parameter `move`: The move to rewrite in SAN
+
+Parameter `game`: The game
+
+Returns the move in SAN
+```py
+import chess
+game = chess.Game()
+print(chess.functions.toSAN("e2e4", game))
+print(chess.functions.toSAN("g1f3", game))
+```
+Output:
+```
+e4
+Nf3
+```
+#### `chess.functions.FENvalid()`
+```
+chess.functions.FENvalid(
+  fen: str
+) -> bool
+```
+Checks if the given FEN is valid
+
+Parameter `fen`: The FEN to check
+
+Returns whether the FEN is valid
+#### `chess.functions.isLine()`
+```
+chess.functions.isLine(
+  pos1: str,
+  pos2: str
+) -> bool
+```
+Check if `pos1` and `pos2` form a valid (vertical, horizontal, or _bishop-attack_) line
+
+Parameter `pos1`: The first position
+
+Parameter `pos2`: The second position
+
+Returns whether the positions form a valid line
+### `chess.errors`
+Chess exceptions
+#### `chess.errors.Error( )`
+```
+chess.errors.Error extends Exception(
+  message: str
+)
+```
+The parent class of every chess exception
+#### `chess.errors.MoveNotPossible( )`
+```
+chess.errors.MoveNotPossible extends chess.errors.Error(
+  move: str
+)
+```
+Raised when a syntactically-valid but illegal move is being made
+#### `chess.errors.InvalidMove( )`
+```
+chess.errors.InvalidMove extends chess.errors.Error(
+  move: Any
+)
+```
+Raised when an invalid move is being made
+#### `chess.errors.InvalidFEN( )`
+```
+chess.errors.InvalidFEN extends chess.errors.Error(
+  fen: Any
+)
+```
+Raised when an invalid FEN is being loaded
+#### `chess.errors.InvalidCoordinate( )`
+```
+chess.errors.InvalidCoordinate extends chess.errors.Error(
+  coordinate: Any
+)
+```
+Raised when an invalid coordinate is being used
+#### `chess.errors.InvalidColor( )`
+```
+chess.errors.InvalidColor extends chess.errors.Error(
+  color: Any
+)
+```
+Raised when an invalid color is being used
+#### `chess.errors.InvalidPiece( )`
+```
+chess.errors.InvalidPiece extends chess.errors.Error(
+  piece: Any
+)
+```
+Raised when an invalid piece type is being used
+#### `chess.errors.UndefinedColor( )`
+```
+chess.errors.UndefinedColor extends chess.errors.Error(
+  color: Any
+)
+```
+Raised when an invalid color is being used
+#### `chess.errors.UndefinedPiece( )`
+```
+chess.errors.UndefinedPiece extends chess.errors.Error(
+  piece: Any
+)
+```
+Raised when an invalid piece is being used
+#### `chess.errors.InvalidLineCoordinates( )`
+```
+chess.errors.InvalidLineCoordinates extends chess.errors.Error(
+  coordinate: Any
+)
+```
+Raised when invalid start/end line coordinates are being used
+#### `chess.errors.InvalidPGNLine( )`
+```
+chess.errors.InvalidPGNLine extends chess.errors.Error(
+  piece: Any
+)
+```
+Raised when there is an invalid PGN line
+#### `chess.errors.InvalidPGNMove( )`
+```
+chess.errors.InvalidPGNMove extends chess.errors.Error(
+  piece: Any
+)
+```
+Raised when an invalid move exists in a PGN move list

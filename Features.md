@@ -1898,3 +1898,7 @@ chess.errors.InvalidPGNMove extends chess.errors.Error(
 )
 ```
 Raised when an invalid move exists in a PGN move list
+### `chess.openings`
+Openings
+#### `chess.openings.openings`
+A list containing opening properties

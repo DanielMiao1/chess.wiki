@@ -6,6 +6,8 @@ Python 2.7 or Python 3
 The library can be installed directly from github using pip: `pip install git+https://github.com/DanielMiao1/chess`.
 
 For Python versions 2.5 and 2.6, the package cannot be installed using pip, so the source must be downloaded and placed within any project using it.
+
+To import the package in Python after installation, use `import chess` or `from chess import SUBMODULE_OR_FEATURE`
 ## Basic Features
 **See the features section of the wiki for a list of features**
 
